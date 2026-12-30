@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PNW Warehouse Activity Dashboard - 2026-12-29</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#16213c; --panel2:#1d2a4a; --line:#2c3b60;
+    --txt:#e8eefc; --muted:#9db0d4; --accent:#4c8dff; --accent2:#28c8a0;
+    --warn:#ffb020; --bad:#ff5f6d; --grid:#22304f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px}
+  header{padding:18px 22px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#14203a,#101a30)}
+  h1{margin:0;font-size:20px;letter-spacing:.2px;font-weight:650}
+  .wrap{padding:18px 22px 60px;max-width:1600px;margin:0 auto}
+  .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin-bottom:18px}
+  .ctl{display:flex;flex-direction:column;gap:6px}
+  .ctl label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  select{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;
+         padding:9px 12px;font-size:14px;min-width:230px}
+  select:focus{outline:2px solid var(--accent)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:20px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .stat .v{font-size:22px;font-weight:700;margin-top:6px;word-break:break-word}
+  .stat .s{font-size:12px;color:var(--muted);margin-top:4px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:20px}
+  section h2{margin:0 0 4px;font-size:15px;font-weight:650}
+  section .hint{color:var(--muted);font-size:12px;margin-bottom:12px}
+  .hm-scroll{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+  th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--grid);white-space:nowrap}
+  thead th{position:sticky;top:0;background:var(--panel2);z-index:3;color:var(--muted);
+           font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  .hm td.user, .hm th.user{position:sticky;left:0;background:var(--panel2);z-index:2;
+           font-weight:650;box-shadow:2px 0 0 var(--line)}
+  .hm thead th.user{z-index:4}
+  .hm td.cell{text-align:center;min-width:34px;font-variant-numeric:tabular-nums}
+  .c0{background:#131c31;color:#3d4a68}
+  .c1{background:#1d3557;color:#cfe0ff}
+  .c2{background:#26518a;color:#e6f0ff}
+  .c3{background:#2f6fbf;color:#fff}
+  .c4{background:#3f8ae6;color:#fff}
+  .c5{background:#5aa8ff;color:#06101f;font-weight:700}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:8px;border-bottom:1px solid var(--line)}
+  .bar{flex:1;min-width:16px;background:linear-gradient(180deg,var(--accent),#2b5db3);
+       border-radius:4px 4px 0 0;position:relative;display:flex;align-items:flex-end;justify-content:center}
+  .bar span{position:absolute;top:-16px;font-size:10.5px;color:var(--muted)}
+  .xaxis{display:flex;gap:4px;margin-top:6px}
+  .xaxis div{flex:1;min-width:16px;text-align:center;font-size:10px;color:var(--muted)}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;border:1px solid var(--line);background:#101a30;color:var(--muted)}
+  .gapbad{color:var(--warn);font-weight:700}
+  tr.gaprow td{background:rgba(255,176,32,.07)}
+  .note{font-size:12px;color:var(--muted);line-height:1.55}
+  .warnbox{background:rgba(255,176,32,.09);border:1px solid rgba(255,176,32,.35);border-radius:10px;
+           padding:12px 14px;color:#ffdca6;font-size:12.5px;line-height:1.55}
+  .kv{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;font-size:12.5px}
+  .kv div:nth-child(odd){color:var(--muted)}
+  .empty{color:var(--muted);font-size:12.5px;padding:8px 0}
+  footer{color:var(--muted);font-size:11.5px;padding:0 22px 40px;max-width:1600px;margin:0 auto;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>PNW Warehouse Activity Dashboard - 2026-12-29</h1>
+</header>
+
+<div class="wrap">
+
+  <div class="controls">
+    <div class="ctl">
+      <label for="facilitySel">Facility</label>
+      <select id="facilitySel">
+        <option value="LT_F22">Lincoln — LT_F22</option>
+        <option value="LT_F14">Tacoma — LT_F14</option>
+      </select>
+    </div>
+    <div class="ctl">
+      <label for="userSel">Selected user</label>
+      <select id="userSel"></select>
+    </div>
+    <div class="ctl">
+      <label>Window used</label>
+      <div id="winLabel" style="font-size:12.5px;color:#9db0d4;padding:9px 0"></div>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <section>
+    <h2>User / Hour Heat Map</h2>
+    <div class="hint" id="hmHint"></div>
+    <div class="hm-scroll">
+      <table class="hm" id="heatmap"></table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Selected User Hourly Timeline</h2>
+    <div class="hint" id="tlHint"></div>
+    <div id="timeline"></div>
+  </section>
+
+  <section>
+    <h2>Selected User Detail / Gap Review</h2>
+    <div class="hint">Gaps are elapsed time between consecutive activity events for this user. Gaps over 20 minutes are flagged.</div>
+    <div id="gapSummary" class="kv" style="margin-bottom:14px"></div>
+    <div class="hm-scroll" style="max-height:420px">
+      <table id="gapTable"></table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Activity Detail Table (selected user)</h2>
+    <div class="hint" id="actHint"></div>
+    <div class="hm-scroll" style="max-height:480px">
+      <table id="activityTable"></table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Total Systematic WISE Labor Hours by User / Facility</h2>
+    <div class="hint">Systematic labor hours count WISE labor task execution time only, de-overlapped and clipped to the facility/day window. Entry Ticket creation is activity, not labor, and is excluded.</div>
+    <div class="warnbox" style="margin-bottom:14px">
+      WISE labor task-execution data could not be retrieved for 2026-12-29: the WISE/WMS labor endpoints
+      (<code>/api/v1/labor/activities</code>, <code>/api/v1/wise/labor</code>, <code>/api/v1/labor/task-execution</code>)
+      all returned <code>404 NOT_FOUND</code> (code 130001003), and the YMS ontology exposes no labor task-execution endpoint.
+      Per the computing rules, Entry Tickets are excluded from systematic labor hours and payroll/timeclock time is not available,
+      so no hours are estimated. Every figure below is therefore 0.00 h — "not available", not "no work performed".
+    </div>
+    <div class="hm-scroll" style="max-height:420px">
+      <table id="laborTable"></table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Data source &amp; method notes</h2>
+    <div class="note">
+      <p><b>Source:</b> YMS <code>POST /entry-ticket/search-by-paging</code> (Level 1 paged search), sorted by <code>createdTime</code> DESC,
+      facility scoped by the <code>X-Yard-ID</code> header (<code>LT_F14</code> Tacoma, <code>LT_F22</code> Lincoln).
+      Fields used per record: <code>entryId</code>, <code>createdTime</code>, <code>createdBy</code>, <code>createdSource</code>,
+      <code>entryStatus</code>, <code>inboundReceiptIds</code>, <code>outboundLoadIds</code>, drop-off / pick-up location, carrier and equipment.</p>
+      <p><b>Filter field:</b> the search contract exposes no <code>createdTime</code> range filter, so results were sorted by
+      <code>createdTime</code> DESC and filtered to the window after retrieval. Returned timestamps are local to
+      <code>America/Los_Angeles</code> (PST) with no offset in the payload.</p>
+      <p><b>Records returned:</b> Tacoma LT_F14 — 55 tickets created inside 00:00:00–23:59:59 on 2026-12-29. Lincoln LT_F22 — 2 tickets
+      created inside 07:00:00–16:30:00 on 2026-12-29 (newest LT_F22 creation was 11:37:00). Each ticket produced exactly one creation event
+      (<code>createdBy</code> / <code>createdTime</code> are single-valued per ticket); later status changes are updates, not extra creations.</p>
+      <p><b>Non-user creators:</b> tickets with a null <code>createdBy</code> are driver self check-ins (<code>createdSource = SELF_CHECKIN</code>).
+      They are shown as a separate row, "Driver self check-in (no WISE user)", and are excluded from "Active users" and "Most downtime by a user".</p>
+      <p><b>Duplicates:</b> no duplicate <code>entryId</code> values in either result set. Rejected tickets are retained because they are still
+      creator activity.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Activity = Entry Ticket creation events recorded in YMS/WISE for 2026-12-29 (America/Los_Angeles). Entry Tickets are activity, not labor.
+  Systematic WISE labor hours require WISE labor task-execution records, which were unavailable for this date and are not estimated.
+  Payroll / timeclock clock time is not available in YMS. No separate Driver Check-In section is included by design.
+</footer>
+
+<script>
+/* ---------- data ---------- */
+/* [entryId, HH:MM:SS, user, source, status, ref, location, carrierOrEquipment] */
+const T_F14 = [
+["ET-176906","17:38:21","sesquivel","MANUAL_CHECK_IN","NEED_WINDOW_CHECK_IN","RN-32428","-","EQP-404080 / 316046"],
+["ET-176905","17:34:58","sesquivel","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","RN-32423","Dock 4","EQP-404081 / 284613"],
+["ET-176904","17:33:17","sesquivel","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","RN-32408","Dock 3","EQP-403957 / AZNU215948"],
+["ET-176903","17:02:19","(self)","SELF_CHECKIN","GATE_CHECKED_IN","LOAD-65446","-","JACKO LOGISTICS LLC"],
+["ET-176902","16:48:04","(self)","SELF_CHECKIN","DOCK_CHECKED_OUT","LOAD-65452","Dock 17","10XLOGISTICS"],
+["ET-176901","16:21:25","(self)","SELF_CHECKIN","DOCK_CHECKED_OUT","LOAD-65466","Dock 17","EAGLE FLY LLC"],
+["ET-176900","16:05:09","sesquivel","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32440","Dock 58","EQP-403864 / 354078"],
+["ET-176899","15:44:38","(self)","SELF_CHECKIN","GATE_CHECKED_IN","RN-32536","Yard 522","PEPSI NORTHWEST BEVERAGES LLC"],
+["ET-176898","15:39:36","(self)","SELF_CHECKIN","GATE_CHECKED_IN","RN-32535","Yard 521","PEPSI NORTHWEST BEVERAGES LLC"],
+["ET-176897","15:30:17","(self)","SELF_CHECKIN","DOCK_CHECKED_OUT","LOAD-65458","Dock 17","K&K TRUCKING MONTANA LLC"],
+["ET-176896","14:30:43","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65394","Dock 21","TGR LOGISTICS INC"],
+["ET-176895","14:29:02","sesquivel","MANUAL_CHECK_IN","NEED_WINDOW_CHECK_IN","-","-","EQP-404038 / J560019"],
+["ET-176894","14:18:50","ypuma","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","RN-32519","Dock 42","EQP-404038 / J560019"],
+["ET-176893","14:17:02","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32420","Dock 41","EQP-403892 / 303307"],
+["ET-176892","14:15:48","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32375","Dock 58","EQP-403878 / 332671"],
+["ET-176891","14:11:00","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32362","Dock 51","EQP-403893 / JBHU315444"],
+["ET-176890","14:00:58","sesquivel","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32325","Dock 5","EQP-405490 / 212336"],
+["ET-176889","13:59:49","sesquivel","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32325","Dock 1","AMAZON LOGISTICS INC"],
+["ET-176888","13:57:41","sesquivel","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32416","Dock 31","EQP-403375 / 314644"],
+["ET-176887","13:55:58","sesquivel","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32513","Dock 3","EQP-403488 / 560027"],
+["ET-176886","13:54:12","sesquivel","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-50220","Dock 7","EQP-403542 / 276553"],
+["ET-176885","13:17:12","(self)","SELF_CHECKIN","GATE_CHECKED_IN","LOAD-65429","Yard 310","T-W TRANSPORT INC"],
+["ET-176884","12:55:08","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65451","Dock 12","RXO CAPACITY SOLUTIONS LLC"],
+["ET-176883","12:41:34","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65449","Dock 10","RXO CAPACITY SOLUTIONS LLC"],
+["ET-176882","12:27:45","ypuma","MANUAL_CHECK_IN","NEED_WINDOW_CHECK_IN","-","-","SHIP LDI"],
+["ET-176881","11:57:55","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32518","Dock 24","RXO CAPACITY SOLUTIONS LLC"],
+["ET-176880","11:51:49","ypuma","MANUAL_CHECK_IN","REJECTED","-","-","SUPPOSED TO BE LIVE"],
+["ET-176879","11:33:47","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65450","Dock 16","RXO Capacity Solutions"],
+["ET-176878","11:24:31","ypuma","MANUAL_CHECK_IN","DROPPING_OFF_EMPTY","-","Drop 394","TWTN"],
+["ET-176877","11:09:54","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32395","Dock 6","EQP-396799 / JHBU569469"],
+["ET-176876","10:45:30","ypuma","MANUAL_CHECK_IN","DROPPING_OFF_DELIVERY","RN-32529","Drop 373","PEPSI NORTHWEST BEVERAGES LLC"],
+["ET-176875","10:40:32","ypuma","MANUAL_CHECK_IN","DROPPING_OFF_DELIVERY","RN-32526","Drop 379","PEPSI NORTHWEST BEVERAGES LLC"],
+["ET-176874","10:29:37","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65448","Dock 16","LYNDEN DOOR TRUCKING"],
+["ET-176873","10:23:23","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_IN","LOAD-65464","Dock 7","EQP-405256 / J551278"],
+["ET-176872","10:22:15","ypuma","MANUAL_CHECK_IN","DROPPING_OFF_DELIVERY","RN-32523","Drop 173","PEPSI NORTHWEST BEVERAGES LLC"],
+["ET-176871","10:12:20","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32458","Dock 39","EQP-400280 / 55057"],
+["ET-176870","10:05:34","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32482","Dock 37","EQP-400852 / 53167"],
+["ET-176869","09:53:39","jkosier","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","LOAD-65465","Dock 21","EQP-405213 / 84103S"],
+["ET-176868","09:52:21","jkosier","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","LOAD-65463","Dock 19","EQP-405211 / 56067"],
+["ET-176867","09:51:29","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65462","Dock 24","EQP-405210 / J10082"],
+["ET-176866","09:50:31","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_IN","LOAD-65461","Dock 5","EQP-405209 / 240085"],
+["ET-176865","09:49:24","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_IN","LOAD-65460","Dock 6","EQP-405206 / J10232"],
+["ET-176864","09:31:47","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32350","Dock 28","EQP-399778 / JBHU270951"],
+["ET-176863","09:16:11","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-50211","Dock 3","EQP-405183 / 244267"],
+["ET-176862","08:46:15","ypuma","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","RN-32430","Dock 26","EQP-405159 / 567375"],
+["ET-176861","08:44:08","ypuma","MANUAL_CHECK_IN","DROPPING_OFF_DELIVERY","RN-32430","Dock 26","JB HUNT"],
+["ET-176860","08:31:04","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32364","Dock 4","EQP-405132 / 341565"],
+["ET-176859","08:30:43","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65446","Dock 20","EQP-405130 / 55072"],
+["ET-176858","08:29:17","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65427","Dock 22","EQP-405127 / 85403S"],
+["ET-176857","08:26:24","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65429","Dock 23","EQP-405123 / 85183S"],
+["ET-176856","08:22:50","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32522","Dock 1","EQP-396450 / J10234"],
+["ET-176855","07:55:00","sesquivel","MANUAL_CHECK_IN","DROPPING_OFF_DELIVERY","RN-32426","Dock 15","JB Hunt"],
+["ET-176854","07:35:37","(self)","SELF_CHECKIN","GATE_CHECKED_IN","LOAD-65428","Dock 3","LYNDEN DOOR TRUCKING"],
+["ET-176853","07:30:40","sesquivel","MANUAL_CHECK_IN","DROPPING_OFF_DELIVERY","RN-32534","Dock 7","PEPSI NORTHWEST BEVERAGES LLC"],
+["ET-176852","07:09:22","(self)","SELF_CHECKIN","DOCK_CHECKED_OUT","RN-32527","Dock 56","ROYAL JATT TRANSPORT INC"]
+];
+const T_F22 = [
+["ET-807568","11:37:00","jasataraka","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","RN-7185","Dock 43","Ruan / JBHU237254 / APPT-6002075"],
+["ET-807567","11:34:49","jasataraka","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","RN-7213","Dock 45","Ruan / JBHU313457 / APPT-6002080"]
+];
+
+const FAC = {
+  LT_F14: { name:"Tacoma", label:"Tacoma — LT_F14", startMin:0,    endMin:1440, windowText:"2026-12-29 00:00:00 – 23:59:59 PT", rows:T_F14 },
+  LT_F22: { name:"Lincoln", label:"Lincoln — LT_F22", startMin:420,  endMin:990,  windowText:"2026-12-29 07:00:00 – 16:30:00 PT", rows:T_F22 }
+};
+const SELF = "(self)";
+const SELF_LABEL = "Driver self check-in (no WISE user)";
+
+/* ---------- helpers ---------- */
+const toMin = hms => { const [h,m,s]=hms.split(":").map(Number); return h*60+m+s/60; };
+const fmtDur = mins => {
+  const t=Math.round(mins), h=Math.floor(t/60), m=t%60;
+  return (h>0? h+"h ":"") + m + "m";
+};
+const pad = n => String(n).padStart(2,"0");
+const hhmm = mins => pad(Math.floor(mins/60))+":"+pad(Math.floor(mins%60));
+
+function eventsFor(fac){
+  const f=FAC[fac];
+  return f.rows.map(r=>({
+    entryId:r[0], time:r[1], min:toMin(r[1]), user:r[2], source:r[3],
+    status:r[4], ref:r[5], loc:r[6], carrier:r[7], facility:fac
+  })).filter(e=>e.min>=f.startMin && e.min<f.endMin)
+    .sort((a,b)=>a.min-b.min);
+}
+
+function userStats(events){
+  const map=new Map();
+  events.forEach(e=>{ if(!map.has(e.user)) map.set(e.user,[]); map.get(e.user).push(e); });
+  const out=[];
+  map.forEach((list,user)=>{
+    list.sort((a,b)=>a.min-b.min);
+    const gaps=[];
+    for(let i=1;i<list.length;i++){
+      const g=list[i].min-list[i-1].min;
+      gaps.push({from:list[i-1], to:list[i], gap:g});
+    }
+    const big=gaps.filter(g=>g.gap>20);
+    out.push({
+      user, count:list.length, events:list,
+      first:list[0].min, last:list[list.length-1].min,
+      gaps, bigGaps:big,
+      downtimeBig: big.reduce((s,g)=>s+g.gap,0),
+      maxGap: gaps.reduce((m,g)=>Math.max(m,g.gap),0)
+    });
+  });
+  out.sort((a,b)=> b.count-a.count || a.user.localeCompare(b.user));
+  return out;
+}
+
+/* ---------- render ---------- */
+const facSel=document.getElementById("facilitySel");
+const userSel=document.getElementById("userSel");
+
+function currentUserOptions(fac){
+  const stats=userStats(eventsFor(fac));
+  userSel.innerHTML="";
+  stats.forEach(s=>{
+    const o=document.createElement("option");
+    o.value=s.user;
+    o.textContent=(s.user===SELF? SELF_LABEL : s.user)+" ("+s.count+")";
+    userSel.appendChild(o);
+  });
+  const firstNamed=stats.find(s=>s.user!==SELF);
+  userSel.value = firstNamed? firstNamed.user : (stats[0]? stats[0].user : "");
+}
+
+function render(){
+  const fac=facSel.value, f=FAC[fac];
+  const events=eventsFor(fac);
+  const stats=userStats(events);
+  const named=stats.filter(s=>s.user!==SELF);
+  const total=named.reduce((s,x)=>s+x.count,0);
+
+  document.getElementById("winLabel").textContent=f.windowText;
+
+  /* ---- stat boxes ---- */
+  const top = named[0];
+  const mostDown = named.slice().sort((a,b)=> b.downtimeBig-a.downtimeBig)[0];
+  document.getElementById("stats").innerHTML = `
+    <div class="stat">
+      <div class="k">User with most activity</div>
+      <div class="v">${top? top.user : "—"}</div>
+      <div class="s">${top? top.count+" entry tickets created" : "no activity in window"}</div>
+    </div>
+    <div class="stat">
+      <div class="k">Active users</div>
+      <div class="v">${named.length}</div>
+      <div class="s">${named.map(s=>s.user).join(", ")||"—"}
+        ${(events.length-total)>0? " · plus "+ (events.length-total) +" driver self check-ins (no WISE user)":""}</div>
+    </div>
+    <div class="stat">
+      <div class="k">Most downtime &gt; 20 min</div>
+      <div class="v">${mostDown && mostDown.downtimeBig>0 ? mostDown.user : "—"}</div>
+      <div class="s">${mostDown && mostDown.downtimeBig>0
+          ? fmtDur(mostDown.downtimeBig)+" across "+mostDown.bigGaps.length+" gap(s) over 20 min"
+          : "no gap over 20 min"}</div>
+    </div>
+    <div class="stat">
+      <div class="k">Total systematic labor hours</div>
+      <div class="v">0.00 h</div>
+      <div class="s">WISE labor source unavailable for this date — not estimated</div>
+    </div>`;
+
+  /* ---- heat map ---- */
+  const hours=[];
+  for(let h=Math.floor(f.startMin/60); h<Math.ceil(f.endMin/60); h++) hours.push(h);
+  const hm=document.getElementById("heatmap");
+  let head="<thead><tr><th class=\"user\">User</th>";
+  hours.forEach(h=>head+="<th>"+pad(h)+"</th>");
+  head+="<th>Total</th></tr></thead>";
+  let body="<tbody>";
+  stats.forEach(s=>{
+    const perHour=hours.map(()=>0);
+    s.events.forEach(e=>{
+      const h=Math.floor(e.min/60), idx=hours.indexOf(h);
+      if(idx>=0) perHour[idx]++;
+    });
+    const label=(s.user===SELF? SELF_LABEL : s.user);
+    body+="<tr><td class=\"user\">"+label+"</td>";
+    perHour.forEach(c=>{
+      const lvl=Math.min(c,5);
+      body+="<td class=\"cell c"+lvl+"\">"+(c?c:"")+"</td>";
+    });
+    body+="<td class=\"cell\"><b>"+s.count+"</b></td></tr>";
+  });
+  body+="</tbody>";
+  hm.innerHTML=head+body;
+  document.getElementById("hmHint").textContent =
+    f.name+" — entry tickets created per hour, "+f.windowText+". Usernames stay fixed in the far-left column while the hour grid scrolls horizontally. Cell shading = event count.";
+
+  /* ---- selected user panels ---- */
+  const sel=userSel.value;
+  const us=stats.find(s=>s.user===sel);
+
+  if(!us){
+    document.getElementById("timeline").innerHTML="<div class='empty'>No activity for this selection.</div>";
+    document.getElementById("gapTable").innerHTML="";
+    document.getElementById("gapSummary").innerHTML="";
+    document.getElementById("activityTable").innerHTML="";
+    document.getElementById("tlHint").textContent="";
+    document.getElementById("actHint").textContent="";
+    renderLabor();
+    return;
+  }
+
+  document.getElementById("tlHint").textContent =
+    (sel===SELF? SELF_LABEL : sel)+" — "+us.count+" creation event(s), first "+hhmm(us.first)+", last "+hhmm(us.last)+", span "+fmtDur(us.last-us.first)+".";
+
+  const perHour=hours.map(()=>0);
+  us.events.forEach(e=>{ const i=hours.indexOf(Math.floor(e.min/60)); if(i>=0) perHour[i]++; });
+  const maxC=Math.max(1,...perHour);
+  let bars="<div class='bars'>";
+  perHour.forEach(c=>{
+    const hpx=Math.max(c? 8: 2, Math.round(c/maxC*120));
+    bars+="<div class='bar' style='height:"+hpx+"px" title='"+(c||0)+" event(s)"+"'>"+(c?"<span>"+c+"</span>":"")+"</div>";
+  });
+  bars+="</div><div class='xaxis'>";
+  hours.forEach(h=>bars+="<div>"+pad(h)+"</div>");
+  bars+="</div>";
+  document.getElementById("timeline").innerHTML=bars;
+
+  document.getElementById("gapSummary").innerHTML = `
+    <div>User</div><div>${sel===SELF? SELF_LABEL : sel}</div>
+    <div>Creation events</div><div>${us.count}</div>
+    <div>First / last event</div><div>${hhmm(us.first)} → ${hhmm(us.last)}</div>
+    <div>Active span</div><div>${fmtDur(us.last-us.first)}</div>
+    <div>Gaps &gt; 20 min</div><div>${us.bigGaps.length}</div>
+    <div>Downtime in gaps &gt; 20 min</div><div><b>${fmtDur(us.downtimeBig)}</b></div>
+    <div>Largest single gap</div><div>${us.gaps.length? fmtDur(us.maxGap) : "—"}</div>
+    <div>Entry tickets in systematic labor hours</div><div>0.00 h — excluded by rule</div>`;
+
+  let g="<thead><tr><th>#</th><th>Entry ticket</th><th>Created</th><th>Gap from previous</th><th>Flag</th><th>Ref</th><th>Location</th><th>Status</th></tr></thead><tbody>";
+  const byId=new Map(us.gaps.map(x=>[x.to.entryId,x]));
+  us.events.forEach((e,i)=>{
+    const gp=byId.get(e.entryId);
+    const big=gp && gp.gap>20;
+    g+="<tr class='"+(big?"gaprow":"")+"'><td>"+(i+1)+"</td><td>"+e.entryId+"</td><td>"+e.time+"</td><td>"+
+       (gp? gp.gap.toFixed(1)+" min":"—")+"</td><td>"+
+       (big?"<span class='gapbad'>&gt; 20 min</span>":"")+"</td><td>"+e.ref+"</td><td>"+e.loc+"</td><td>"+e.status+"</td></tr>";
+  });
+  g+="</tbody>";
+  document.getElementById("gapTable").innerHTML=g;
+
+  document.getElementById("actHint").textContent =
+    (sel===SELF? SELF_LABEL : sel)+" — "+us.count+" of "+events.length+" creation event(s) at "+f.name+" on 2026-12-29 (newest first).";
+  let a="<thead><tr><th>Created</th><th>Entry ticket</th><th>Creator</th><th>Created source</th><th>Status</th><th>Receipt / Load ref</th><th>Location</th><th>Carrier / Equipment</th></tr></thead><tbody>";
+  us.events.slice().reverse().forEach(e=>{
+    a+="<tr><td>"+e.time+"</td><td>"+e.entryId+"</td><td>"+(e.user===SELF? "— (driver self check-in)" : e.user)+
+       "</td><td>"+e.source+"</td><td>"+e.status+"</td><td>"+e.ref+"</td><td>"+e.loc+"</td><td>"+e.carrier+"</td></tr>";
+  });
+  a+="</tbody>";
+  document.getElementById("activityTable").innerHTML=a;
+
+  renderLabor();
+}
+
+function renderLabor(){
+  const rows=[];
+  ["LT_F22","LT_F14"].forEach(fac=>{
+    const f=FAC[fac];
+    const st=userStats(eventsFor(fac));
+    st.forEach(s=>rows.push({
+      facility:f.label, user:(s.user===SELF? SELF_LABEL : s.user),
+      events:s.count, labor:0
+    }));
+  });
+  let t="<thead><tr><th>Facility</th><th>User</th><th>Systematic WISE labor hours</th><th>Entry Ticket creation events (excluded from labor hours)</th></tr></thead><tbody>";
+  rows.forEach(r=>{
+    t+="<tr><td>"+r.facility+"</td><td>"+r.user+"</td><td><b>0.00 h</b> <span class='pill'>source unavailable</span></td><td>"+r.events+"</td></tr>";
+  });
+  const totEv=rows.reduce((s,r)=>s+r.events,0);
+  t+="<tr><td colspan='2'><b>Total (both facilities)</b></td><td><b>0.00 h</b> <span class='pill'>source unavailable</span></td><td><b>"+totEv+"</b></td></tr>";
+  t+="</tbody>";
+  document.getElementById("laborTable").innerHTML=t;
+}
+
+facSel.addEventListener("change",()=>{ currentUserOptions(facSel.value); render(); });
+userSel.addEventListener("change", render);
+
+/* init */
+facSel.value="LT_F22";
+currentUserOptions("LT_F22");
+render();
+</script>
+</body>
+</html>
