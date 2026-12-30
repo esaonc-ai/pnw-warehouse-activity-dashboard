@@ -1,299 +1,457 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>PNW Warehouse Activity Dashboard - 2026-12-17</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PNW Warehouse Activity Dashboard - 2026-12-29</title>
 <style>
-:root{
-  --bg:#0e1420; --panel:#151d2c; --panel2:#1b2536; --line:#26334a; --txt:#e8eef8;
-  --muted:#93a3bd; --accent:#4ea1ff; --accent2:#5ce1b9; --warn:#ffb64d; --bad:#ff6b6b;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);
- font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px}
-h1{font-size:22px;margin:0;padding:18px 22px;background:linear-gradient(90deg,#182236,#0f1622);
- border-bottom:1px solid var(--line);letter-spacing:.2px}
-.wrap{padding:18px 22px 60px;max-width:1600px;margin:0 auto}
-.controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
-.controls label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
-select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;
- padding:9px 12px;font-size:14px;min-width:230px}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:22px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
-.card .k{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
-.card .v{font-size:20px;font-weight:650;line-height:1.25}
-.card .s{color:var(--muted);font-size:12px;margin-top:7px}
-h2{font-size:15px;margin:26px 0 10px;letter-spacing:.4px;text-transform:uppercase;color:#cfe0f8}
-h2 span{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;font-size:13px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;
- background:var(--panel2);position:sticky;top:0;z-index:2}
-.heat td.cell{text-align:center;font-variant-numeric:tabular-nums;border:1px solid #1e2839;
- padding:5px 4px;min-width:34px;border-radius:3px}
-.heat th.user,.heat td.user{position:sticky;left:0;background:var(--panel);z-index:1;
- min-width:180px;font-weight:600;border-right:1px solid var(--line)}
-.heat th.user{background:var(--panel2);z-index:3}
-.heat tr.sel td.user{color:var(--accent2)}
-.heat tr.sel td.user::after{content:" ◀";font-size:10px}
-.heat td.tot{font-weight:600;color:#cfe0f8;border-left:1px solid var(--line)}
-tr.sel{background:#17263a}
-.pill{display:inline-block;padding:2px 7px;border-radius:20px;font-size:11px;border:1px solid var(--line)}
-.pill.et{background:#12283f;color:#7fc4ff;border-color:#1d4470}
-.pill.lb{background:#122f28;color:#6fe3bd;border-color:#1c5748}
-.tl{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px;align-items:end;height:150px}
-.tl .col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:2px}
-.tl .bar{background:linear-gradient(180deg,#4ea1ff,#2c6fbd);border-radius:3px 3px 0 0;min-height:0}
-.tl .bar.zero{background:#1c2536;height:2px}
-.tl .lb2{text-align:center;font-size:10px;color:var(--muted)}
-.tl .et{text-align:center;font-size:10px;color:#7fc4ff}
-.tlaxis{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px;margin-top:4px}
-.muted{color:var(--muted)}
-.note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--warn);
- border-radius:8px;padding:11px 13px;color:#d6e2f5;font-size:12.5px;margin-top:14px;line-height:1.5}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
-.empty{color:var(--muted);padding:12px 4px;font-size:13px}
-.foot{margin-top:22px;color:var(--muted);font-size:12px}
+  :root{
+    --bg:#0f172a; --panel:#16213c; --panel2:#1d2a4a; --line:#2c3b60;
+    --txt:#e8eefc; --muted:#9db0d4; --accent:#4c8dff; --accent2:#28c8a0;
+    --warn:#ffb020; --bad:#ff5f6d; --grid:#22304f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px}
+  header{padding:18px 22px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#14203a,#101a30)}
+  h1{margin:0;font-size:20px;letter-spacing:.2px;font-weight:650}
+  .wrap{padding:18px 22px 60px;max-width:1600px;margin:0 auto}
+  .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin-bottom:18px}
+  .ctl{display:flex;flex-direction:column;gap:6px}
+  .ctl label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  select{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;
+         padding:9px 12px;font-size:14px;min-width:230px}
+  select:focus{outline:2px solid var(--accent)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:20px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .stat .v{font-size:22px;font-weight:700;margin-top:6px;word-break:break-word}
+  .stat .s{font-size:12px;color:var(--muted);margin-top:4px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:20px}
+  section h2{margin:0 0 4px;font-size:15px;font-weight:650}
+  section .hint{color:var(--muted);font-size:12px;margin-bottom:12px}
+  .hm-scroll{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+  th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--grid);white-space:nowrap}
+  thead th{position:sticky;top:0;background:var(--panel2);z-index:3;color:var(--muted);
+           font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  .hm td.user, .hm th.user{position:sticky;left:0;background:var(--panel2);z-index:2;
+           font-weight:650;box-shadow:2px 0 0 var(--line)}
+  .hm thead th.user{z-index:4}
+  .hm td.cell{text-align:center;min-width:34px;font-variant-numeric:tabular-nums}
+  .c0{background:#131c31;color:#3d4a68}
+  .c1{background:#1d3557;color:#cfe0ff}
+  .c2{background:#26518a;color:#e6f0ff}
+  .c3{background:#2f6fbf;color:#fff}
+  .c4{background:#3f8ae6;color:#fff}
+  .c5{background:#5aa8ff;color:#06101f;font-weight:700}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:8px;border-bottom:1px solid var(--line)}
+  .bar{flex:1;min-width:16px;background:linear-gradient(180deg,var(--accent),#2b5db3);
+       border-radius:4px 4px 0 0;position:relative;display:flex;align-items:flex-end;justify-content:center}
+  .bar span{position:absolute;top:-16px;font-size:10.5px;color:var(--muted)}
+  .xaxis{display:flex;gap:4px;margin-top:6px}
+  .xaxis div{flex:1;min-width:16px;text-align:center;font-size:10px;color:var(--muted)}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;border:1px solid var(--line);background:#101a30;color:var(--muted)}
+  .gapbad{color:var(--warn);font-weight:700}
+  tr.gaprow td{background:rgba(255,176,32,.07)}
+  .note{font-size:12px;color:var(--muted);line-height:1.55}
+  .warnbox{background:rgba(255,176,32,.09);border:1px solid rgba(255,176,32,.35);border-radius:10px;
+           padding:12px 14px;color:#ffdca6;font-size:12.5px;line-height:1.55}
+  .kv{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;font-size:12.5px}
+  .kv div:nth-child(odd){color:var(--muted)}
+  .empty{color:var(--muted);font-size:12.5px;padding:8px 0}
+  footer{color:var(--muted);font-size:11.5px;padding:0 22px 40px;max-width:1600px;margin:0 auto;line-height:1.6}
 </style>
 </head>
 <body>
-<h1>PNW Warehouse Activity Dashboard - 2026-12-17</h1>
+<header>
+  <h1>PNW Warehouse Activity Dashboard - 2026-12-29</h1>
+</header>
+
 <div class="wrap">
 
   <div class="controls">
-    <div><label for="fac">Facility</label><br/>
-      <select id="fac"></select></div>
-    <div><label for="usr">User</label><br/>
-      <select id="usr"></select></div>
-    <div class="muted" id="scope" style="font-size:12px"></div>
+    <div class="ctl">
+      <label for="facilitySel">Facility</label>
+      <select id="facilitySel">
+        <option value="LT_F22">Lincoln — LT_F22</option>
+        <option value="LT_F14">Tacoma — LT_F14</option>
+      </select>
+    </div>
+    <div class="ctl">
+      <label for="userSel">Selected user</label>
+      <select id="userSel"></select>
+    </div>
+    <div class="ctl">
+      <label>Window used</label>
+      <div id="winLabel" style="font-size:12.5px;color:#9db0d4;padding:9px 0"></div>
+    </div>
   </div>
 
-  <div class="statgrid" id="stats"></div>
+  <div class="stats" id="stats"></div>
 
-  <h2>User / Hour Heat Map <span id="heatnote"></span></h2>
-  <div class="panel"><table class="heat" id="heat"></table></div>
+  <section>
+    <h2>User / Hour Heat Map</h2>
+    <div class="hint" id="hmHint"></div>
+    <div class="hm-scroll">
+      <table class="hm" id="heatmap"></table>
+    </div>
+  </section>
 
-  <h2>Selected User Hourly Timeline <span id="tlTitle"></span></h2>
-  <div class="panel" id="timeline"></div>
+  <section>
+    <h2>Selected User Hourly Timeline</h2>
+    <div class="hint" id="tlHint"></div>
+    <div id="timeline"></div>
+  </section>
 
-  <h2>Selected User Detail / Gap Review <span id="gapTitle"></span></h2>
-  <div class="grid2">
-    <div class="panel" id="intervals"></div>
-    <div class="panel" id="gaps"></div>
-  </div>
+  <section>
+    <h2>Selected User Detail / Gap Review</h2>
+    <div class="hint">Gaps are elapsed time between consecutive activity events for this user. Gaps over 20 minutes are flagged.</div>
+    <div id="gapSummary" class="kv" style="margin-bottom:14px"></div>
+    <div class="hm-scroll" style="max-height:420px">
+      <table id="gapTable"></table>
+    </div>
+  </section>
 
-  <h2>Activity Detail <span id="detailTitle"></span></h2>
-  <div class="panel"><table id="detail"></table></div>
+  <section>
+    <h2>Activity Detail Table (selected user)</h2>
+    <div class="hint" id="actHint"></div>
+    <div class="hm-scroll" style="max-height:480px">
+      <table id="activityTable"></table>
+    </div>
+  </section>
 
-  <h2>Total Systematic WISE Labor Hours by User / Facility</h2>
-  <div class="panel"><table id="rollup"></table></div>
+  <section>
+    <h2>Total Systematic WISE Labor Hours by User / Facility</h2>
+    <div class="hint">Systematic labor hours count WISE labor task execution time only, de-overlapped and clipped to the facility/day window. Entry Ticket creation is activity, not labor, and is excluded.</div>
+    <div class="warnbox" style="margin-bottom:14px">
+      WISE labor task-execution data could not be retrieved for 2026-12-29: the WISE/WMS labor endpoints
+      (<code>/api/v1/labor/activities</code>, <code>/api/v1/wise/labor</code>, <code>/api/v1/labor/task-execution</code>)
+      all returned <code>404 NOT_FOUND</code> (code 130001003), and the YMS ontology exposes no labor task-execution endpoint.
+      Per the computing rules, Entry Tickets are excluded from systematic labor hours and payroll/timeclock time is not available,
+      so no hours are estimated. Every figure below is therefore 0.00 h — "not available", not "no work performed".
+    </div>
+    <div class="hm-scroll" style="max-height:420px">
+      <table id="laborTable"></table>
+    </div>
+  </section>
 
-  <div class="note">
-    <b>Method.</b> Entry Tickets are counted as activity and shown in the activity detail, but are
-    <b>excluded</b> from systematic WISE labor hours. Systematic labor hours are WISE in-yard task time only
-    (receive / load / pick / put-away), de-overlapped per user, and clipped to the facility/day window.
-    Tasks still open with no task end use their last updated timestamp as the provisional end.
-    Payroll / timeclock hours are not available from WISE, so no clock-time or attendance hours are estimated here.
-  </div>
-  <div class="foot" id="foot"></div>
+  <section>
+    <h2>Data source &amp; method notes</h2>
+    <div class="note">
+      <p><b>Source:</b> YMS <code>POST /entry-ticket/search-by-paging</code> (Level 1 paged search), sorted by <code>createdTime</code> DESC,
+      facility scoped by the <code>X-Yard-ID</code> header (<code>LT_F14</code> Tacoma, <code>LT_F22</code> Lincoln).
+      Fields used per record: <code>entryId</code>, <code>createdTime</code>, <code>createdBy</code>, <code>createdSource</code>,
+      <code>entryStatus</code>, <code>inboundReceiptIds</code>, <code>outboundLoadIds</code>, drop-off / pick-up location, carrier and equipment.</p>
+      <p><b>Filter field:</b> the search contract exposes no <code>createdTime</code> range filter, so results were sorted by
+      <code>createdTime</code> DESC and filtered to the window after retrieval. Returned timestamps are local to
+      <code>America/Los_Angeles</code> (PST) with no offset in the payload.</p>
+      <p><b>Records returned:</b> Tacoma LT_F14 — 55 tickets created inside 00:00:00–23:59:59 on 2026-12-29. Lincoln LT_F22 — 2 tickets
+      created inside 07:00:00–16:30:00 on 2026-12-29 (newest LT_F22 creation was 11:37:00). Each ticket produced exactly one creation event
+      (<code>createdBy</code> / <code>createdTime</code> are single-valued per ticket); later status changes are updates, not extra creations.</p>
+      <p><b>Non-user creators:</b> tickets with a null <code>createdBy</code> are driver self check-ins (<code>createdSource = SELF_CHECKIN</code>).
+      They are shown as a separate row, "Driver self check-in (no WISE user)", and are excluded from "Active users" and "Most downtime by a user".</p>
+      <p><b>Duplicates:</b> no duplicate <code>entryId</code> values in either result set. Rejected tickets are retained because they are still
+      creator activity.</p>
+    </div>
+  </section>
+
 </div>
 
+<footer>
+  Activity = Entry Ticket creation events recorded in YMS/WISE for 2026-12-29 (America/Los_Angeles). Entry Tickets are activity, not labor.
+  Systematic WISE labor hours require WISE labor task-execution records, which were unavailable for this date and are not estimated.
+  Payroll / timeclock clock time is not available in YMS. No separate Driver Check-In section is included by design.
+</footer>
+
 <script>
-const DATA = {"day": "2026-12-17", "generated": "2026-12-18 17:26:49", "facilities": [{"id": "LT_F22", "label": "Lincoln — LT_F22", "day": "2026-12-17", "window": ["07:00", "16:30"], "startHour": 7, "endHour": 17, "users": ["jasataraka", "kmaningo"], "perUser": {"jasataraka": {"user": "jasataraka", "et": 1, "tasks": 0, "events": 1, "hours": 0.0, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 0, "mins": 0.0, "events": 0}, {"h": 8, "et": 1, "mins": 0.0, "events": 1}, {"h": 9, "et": 0, "mins": 0.0, "events": 0}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [], "gaps": [], "etGaps": [], "downtime": 0, "openHead": 0, "openTail": 0, "rows": [{"time": "08:51:18", "end": "", "kind": "ENTRY_TICKET", "id": "ET-807547", "type": "LIVE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-23891 / APPT-6002068", "source": "MANUAL_CHECK_IN"}]}, "kmaningo": {"user": "kmaningo", "et": 7, "tasks": 0, "events": 7, "hours": 0.0, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 0, "mins": 0.0, "events": 0}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 4, "mins": 0.0, "events": 4}, {"h": 10, "et": 3, "mins": 0.0, "events": 3}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [], "gaps": [], "etGaps": [], "downtime": 0, "openHead": 0, "openTail": 0, "rows": [{"time": "09:29:26", "end": "", "kind": "ENTRY_TICKET", "id": "ET-807548", "type": "LIVE_DELIVERY", "status": "PRE_ENTRY", "ref": "RN-7183 / APPT-6002072", "source": "PRE_CHECKIN"}, {"time": "09:30:33", "end": "", "kind": "ENTRY_TICKET", "id": "ET-807549", "type": "LIVE_DELIVERY", "status": "PRE_ENTRY", "ref": "RN-7184 / APPT-6002073", "source": "PRE_CHECKIN"}, {"time": "09:31:48", "end": "", "kind": "ENTRY_TICKET", "id": "ET-807550", "type": "LIVE_DELIVERY", "status": "PRE_ENTRY", "ref": "RN-7192 / APPT-6002074", "source": "PRE_CHECKIN"}, {"time": "09:49:17", "end": "", "kind": "ENTRY_TICKET", "id": "ET-807551", "type": "LIVE_DELIVERY", "status": "PRE_ENTRY", "ref": "RN-7185 / APPT-6002075", "source": "PRE_CHECKIN"}, {"time": "10:06:47", "end": "", "kind": "ENTRY_TICKET", "id": "ET-807552", "type": "LIVE_LOAD", "status": "PRE_ENTRY", "ref": "LOAD-23895 / APPT-6002076", "source": "PRE_CHECKIN"}, {"time": "10:15:19", "end": "", "kind": "ENTRY_TICKET", "id": "ET-807553", "type": "LIVE_LOAD", "status": "PRE_ENTRY", "ref": "LOAD-23896 / APPT-6002077", "source": "PRE_CHECKIN"}, {"time": "10:16:28", "end": "", "kind": "ENTRY_TICKET", "id": "ET-807554", "type": "LIVE_LOAD", "status": "PRE_ENTRY", "ref": "LOAD-23897 / APPT-6002078", "source": "PRE_CHECKIN"}]}}, "stats": {"mostActive": "kmaningo", "mostActiveEvents": 7, "activeUsers": 2, "worstGapUser": null, "worstGap": 0, "worstGapCount": 0, "worstDowntime": 0, "totalHours": 0.0, "entryTickets": 8, "laborTasks": 0}}, {"id": "LT_F14", "label": "Tacoma — LT_F14", "day": "2026-12-17", "window": ["00:00", "23:59"], "startHour": 0, "endHour": 23, "users": ["CE'SAR CORNELIO", "Driver self-check-in (no user)", "ELIZABETH GARCIA", "FRANCISCO GUZMAN", "Joevan Kosier", "Lau Livigisitone", "Mary Smothers", "Mo Filimaua", "Selena Esquivel", "TREVOR BELL", "Tupu Taufete’e", "Vincent Kosier", "Whitney evanovich", "jkosier", "johollingsworth", "mijimenez", "sesquivel", "wevanovich"], "perUser": {"CE'SAR CORNELIO": {"user": "CE'SAR CORNELIO", "et": 0, "tasks": 3, "events": 3, "hours": 0.88, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 0, "mins": 16.7, "events": 1}, {"h": 8, "et": 0, "mins": 6.3, "events": 1}, {"h": 9, "et": 0, "mins": 29.8, "events": 1}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [{"from": "07:39", "to": "07:56", "mins": 16.7}, {"from": "08:31", "to": "08:32", "mins": 0.9}, {"from": "08:54", "to": "09:29", "mins": 35.3}], "gaps": [{"from": "07:56", "to": "08:31", "mins": 35.1}, {"from": "08:32", "to": "08:54", "mins": 22.2}], "etGaps": [], "downtime": 57.3, "openHead": 459.6, "openTail": 870.2, "rows": [{"time": "07:39:39", "end": "07:56:20", "kind": "WISE_LABOR", "id": "TASK-535925", "type": "PUT_AWAY", "status": "RECORDED", "ref": "RN-32397", "source": "general-task"}, {"time": "08:31:29", "end": "08:32:21", "kind": "WISE_LABOR", "id": "TASK-535923", "type": "PUT_AWAY", "status": "RECORDED", "ref": "RN-32368", "source": "general-task"}, {"time": "08:54:33", "end": "09:29:49", "kind": "WISE_LABOR", "id": "TASK-535921", "type": "PUT_AWAY", "status": "RECORDED", "ref": "RN-32295", "source": "general-task"}]}, "Driver self-check-in (no user)": {"user": "Driver self-check-in (no user)", "et": 9, "tasks": 0, "events": 9, "hours": 0.0, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 1, "mins": 0.0, "events": 1}, {"h": 7, "et": 0, "mins": 0.0, "events": 0}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 0, "mins": 0.0, "events": 0}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 2, "mins": 0.0, "events": 2}, {"h": 12, "et": 4, "mins": 0.0, "events": 4}, {"h": 13, "et": 2, "mins": 0.0, "events": 2}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [], "gaps": [], "etGaps": [{"from": "06:29", "to": "11:21", "mins": 291.9}, {"from": "11:21", "to": "11:53", "mins": 32.3}, {"from": "12:06", "to": "12:45", "mins": 39.6}, {"from": "12:46", "to": "13:29", "mins": 43.9}, {"from": "13:29", "to": "13:54", "mins": 24.1}], "downtime": 0, "openHead": 0, "openTail": 0, "rows": [{"time": "06:29:06", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176446", "type": "LIVE_DELIVERY", "status": "DOCK_CHECKED_OUT", "ref": "RN-32424", "source": "SELF_CHECKIN"}, {"time": "11:21:00", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176461", "type": "LIVE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-65332", "source": "SELF_CHECKIN"}, {"time": "11:53:19", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176464", "type": "LIVE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-65314", "source": "SELF_CHECKIN"}, {"time": "12:04:00", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176465", "type": "LIVE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-65323", "source": "SELF_CHECKIN"}, {"time": "12:06:08", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176466", "type": "DROP_OFF_EMPTY", "status": "REJECTED", "ref": "(test)", "source": "SELF_CHECKIN"}, {"time": "12:45:44", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176468", "type": "LIVE_DELIVERY", "status": "DOCK_CHECKED_OUT", "ref": "RN-32400", "source": "SELF_CHECKIN"}, {"time": "12:46:00", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176469", "type": "PICK_UP_PRELOAD", "status": "REJECTED", "ref": "(test)", "source": "SELF_CHECKIN"}, {"time": "13:29:53", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176471", "type": "LIVE_LOAD", "status": "GATE_CHECKED_IN", "ref": "LOAD-65318", "source": "SELF_CHECKIN"}, {"time": "13:54:02", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176472", "type": "LIVE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-65324 / APPT-104002", "source": "SELF_CHECKIN"}]}, "ELIZABETH GARCIA": {"user": "ELIZABETH GARCIA", "et": 0, "tasks": 3, "events": 3, "hours": 14.64, "hourly": [{"h": 0, "et": 0, "mins": 60.0, "events": 1}, {"h": 1, "et": 0, "mins": 60.0, "events": 1}, {"h": 2, "et": 0, "mins": 60.0, "events": 1}, {"h": 3, "et": 0, "mins": 60.0, "events": 1}, {"h": 4, "et": 0, "mins": 60.0, "events": 1}, {"h": 5, "et": 0, "mins": 60.0, "events": 1}, {"h": 6, "et": 0, "mins": 60.0, "events": 1}, {"h": 7, "et": 0, "mins": 60.0, "events": 1}, {"h": 8, "et": 0, "mins": 60.0, "events": 1}, {"h": 9, "et": 0, "mins": 60.0, "events": 1}, {"h": 10, "et": 0, "mins": 60.0, "events": 1}, {"h": 11, "et": 0, "mins": 60.0, "events": 1}, {"h": 12, "et": 0, "mins": 60.0, "events": 1}, {"h": 13, "et": 0, "mins": 60.0, "events": 1}, {"h": 14, "et": 0, "mins": 38.3, "events": 1}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [{"from": "00:00", "to": "14:38", "mins": 878.3}], "gaps": [], "etGaps": [], "downtime": 0, "openHead": 0.0, "openTail": 561.7, "rows": [{"time": "00:00:00", "end": "09:42:32", "kind": "WISE_LABOR", "id": "TASK-535931", "type": "LOAD", "status": "RECORDED", "ref": "ET-176435 / LOAD-65328", "source": "general-task"}, {"time": "07:59:10", "end": "13:06:35", "kind": "WISE_LABOR", "id": "TASK-535933", "type": "LOAD", "status": "RECORDED", "ref": "ET-176437 / LOAD-65307", "source": "general-task"}, {"time": "09:40:05", "end": "14:38:17", "kind": "WISE_LABOR", "id": "TASK-535941", "type": "LOAD", "status": "RECORDED", "ref": "ET-176452 / LOAD-65302", "source": "general-task"}]}, "FRANCISCO GUZMAN": {"user": "FRANCISCO GUZMAN", "et": 0, "tasks": 1, "events": 1, "hours": 22.45, "hourly": [{"h": 0, "et": 0, "mins": 60.0, "events": 1}, {"h": 1, "et": 0, "mins": 60.0, "events": 1}, {"h": 2, "et": 0, "mins": 60.0, "events": 1}, {"h": 3, "et": 0, "mins": 60.0, "events": 1}, {"h": 4, "et": 0, "mins": 60.0, "events": 1}, {"h": 5, "et": 0, "mins": 60.0, "events": 1}, {"h": 6, "et": 0, "mins": 60.0, "events": 1}, {"h": 7, "et": 0, "mins": 60.0, "events": 1}, {"h": 8, "et": 0, "mins": 60.0, "events": 1}, {"h": 9, "et": 0, "mins": 60.0, "events": 1}, {"h": 10, "et": 0, "mins": 60.0, "events": 1}, {"h": 11, "et": 0, "mins": 60.0, "events": 1}, {"h": 12, "et": 0, "mins": 60.0, "events": 1}, {"h": 13, "et": 0, "mins": 60.0, "events": 1}, {"h": 14, "et": 0, "mins": 60.0, "events": 1}, {"h": 15, "et": 0, "mins": 60.0, "events": 1}, {"h": 16, "et": 0, "mins": 60.0, "events": 1}, {"h": 17, "et": 0, "mins": 60.0, "events": 1}, {"h": 18, "et": 0, "mins": 60.0, "events": 1}, {"h": 19, "et": 0, "mins": 60.0, "events": 1}, {"h": 20, "et": 0, "mins": 60.0, "events": 1}, {"h": 21, "et": 0, "mins": 60.0, "events": 1}, {"h": 22, "et": 0, "mins": 27.1, "events": 1}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [{"from": "00:00", "to": "22:27", "mins": 1347.1}], "gaps": [], "etGaps": [], "downtime": 0, "openHead": 0.0, "openTail": 92.9, "rows": [{"time": "00:00:00", "end": "22:27:05", "kind": "WISE_LABOR", "id": "TASK-535930", "type": "LOAD", "status": "RECORDED", "ref": "ET-176434 / LOAD-65309", "source": "general-task"}]}, "Joevan Kosier": {"user": "Joevan Kosier", "et": 0, "tasks": 7, "events": 7, "hours": 5.56, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 0, "mins": 0.0, "events": 0}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 0, "mins": 20.9, "events": 1}, {"h": 10, "et": 0, "mins": 60.0, "events": 1}, {"h": 11, "et": 0, "mins": 60.0, "events": 1}, {"h": 12, "et": 0, "mins": 60.0, "events": 1}, {"h": 13, "et": 0, "mins": 11.8, "events": 1}, {"h": 14, "et": 0, "mins": 21.0, "events": 1}, {"h": 15, "et": 0, "mins": 56.4, "events": 1}, {"h": 16, "et": 0, "mins": 1.6, "events": 1}, {"h": 17, "et": 0, "mins": 2.9, "events": 1}, {"h": 18, "et": 0, "mins": 32.9, "events": 1}, {"h": 19, "et": 0, "mins": 6.2, "events": 1}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [{"from": "09:39", "to": "13:11", "mins": 212.7}, {"from": "14:25", "to": "14:46", "mins": 21.0}, {"from": "15:03", "to": "16:01", "mins": 58.0}, {"from": "17:57", "to": "18:13", "mins": 16.8}, {"from": "18:41", "to": "19:06", "mins": 25.1}], "gaps": [{"from": "13:11", "to": "14:25", "mins": 73.3}, {"from": "16:01", "to": "17:57", "mins": 115.5}, {"from": "18:13", "to": "18:41", "mins": 27.1}], "etGaps": [], "downtime": 215.9, "openHead": 579.1, "openTail": 293.8, "rows": [{"time": "09:39:04", "end": "13:11:45", "kind": "WISE_LABOR", "id": "TASK-535905", "type": "PICK", "status": "END_ESTIMATED", "ref": "(no ref)", "source": "general-task"}, {"time": "12:24:16", "end": "12:49:16", "kind": "WISE_LABOR", "id": "TASK-535978", "type": "LOAD", "status": "RECORDED", "ref": "ET-176463 / LOAD-65305", "source": "general-task"}, {"time": "14:25:01", "end": "14:46:00", "kind": "WISE_LABOR", "id": "TASK-535984", "type": "LOAD", "status": "RECORDED", "ref": "ET-176464 / LOAD-65314", "source": "general-task"}, {"time": "15:03:38", "end": "16:01:36", "kind": "WISE_LABOR", "id": "TASK-535970", "type": "LOAD", "status": "RECORDED", "ref": "ET-176456 / LOAD-65308", "source": "general-task"}, {"time": "15:07:45", "end": "15:59:19", "kind": "WISE_LABOR", "id": "TASK-535964", "type": "LOAD", "status": "RECORDED", "ref": "ET-176455 / LOAD-65304", "source": "general-task"}, {"time": "17:57:06", "end": "18:13:56", "kind": "WISE_LABOR", "id": "TASK-536007", "type": "LOAD", "status": "RECORDED", "ref": "ET-176475 / LOAD-65317", "source": "general-task"}, {"time": "18:41:03", "end": "19:06:10", "kind": "WISE_LABOR", "id": "TASK-536020", "type": "LOAD", "status": "RECORDED", "ref": "ET-176472 / LOAD-65324", "source": "general-task"}]}, "Lau Livigisitone": {"user": "Lau Livigisitone", "et": 0, "tasks": 1, "events": 1, "hours": 0.29, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 0, "mins": 17.3, "events": 1}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 0, "mins": 0.0, "events": 0}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [{"from": "07:41", "to": "07:58", "mins": 17.3}], "gaps": [], "etGaps": [], "downtime": 0, "openHead": 461.1, "openTail": 961.6, "rows": [{"time": "07:41:08", "end": "07:58:25", "kind": "WISE_LABOR", "id": "TASK-535917", "type": "PICK", "status": "END_ESTIMATED", "ref": "(no ref)", "source": "general-task"}]}, "Mary Smothers": {"user": "Mary Smothers", "et": 0, "tasks": 9, "events": 9, "hours": 6.53, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 0, "mins": 0.0, "events": 0}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 0, "mins": 0.0, "events": 0}, {"h": 10, "et": 0, "mins": 2.6, "events": 1}, {"h": 11, "et": 0, "mins": 60.0, "events": 1}, {"h": 12, "et": 0, "mins": 60.0, "events": 1}, {"h": 13, "et": 0, "mins": 60.0, "events": 1}, {"h": 14, "et": 0, "mins": 60.0, "events": 1}, {"h": 15, "et": 0, "mins": 60.0, "events": 1}, {"h": 16, "et": 0, "mins": 58.7, "events": 1}, {"h": 17, "et": 0, "mins": 26.6, "events": 1}, {"h": 18, "et": 0, "mins": 3.9, "events": 1}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [{"from": "10:57", "to": "16:38", "mins": 340.8}, {"from": "16:39", "to": "17:08", "mins": 29.5}, {"from": "17:42", "to": "18:03", "mins": 21.6}], "gaps": [{"from": "17:08", "to": "17:42", "mins": 33.4}], "etGaps": [], "downtime": 33.4, "openHead": 657.4, "openTail": 356.1, "rows": [{"time": "10:57:21", "end": "11:37:11", "kind": "WISE_LABOR", "id": "TASK-535944", "type": "PICK", "status": "RECORDED", "ref": "(no ref)", "source": "general-task"}, {"time": "11:32:28", "end": "16:24:46", "kind": "WISE_LABOR", "id": "TASK-535949", "type": "PICK", "status": "END_ESTIMATED", "ref": "(no ref)", "source": "general-task"}, {"time": "12:19:52", "end": "15:11:15", "kind": "WISE_LABOR", "id": "TASK-535947", "type": "PICK", "status": "RECORDED", "ref": "(no ref)", "source": "general-task"}, {"time": "12:20:30", "end": "14:51:27", "kind": "WISE_LABOR", "id": "TASK-535948", "type": "PICK", "status": "RECORDED", "ref": "(no ref)", "source": "general-task"}, {"time": "13:31:25", "end": "14:45:18", "kind": "WISE_LABOR", "id": "TASK-535943", "type": "PICK", "status": "END_ESTIMATED", "ref": "(no ref)", "source": "general-task"}, {"time": "15:40:08", "end": "16:38:06", "kind": "WISE_LABOR", "id": "TASK-535945", "type": "PICK", "status": "RECORDED", "ref": "(no ref)", "source": "general-task"}, {"time": "16:39:24", "end": "17:08:53", "kind": "WISE_LABOR", "id": "TASK-535951", "type": "PICK", "status": "END_ESTIMATED", "ref": "(no ref)", "source": "general-task"}, {"time": "16:40:12", "end": "16:51:36", "kind": "WISE_LABOR", "id": "TASK-535952", "type": "PICK", "status": "END_ESTIMATED", "ref": "(no ref)", "source": "general-task"}, {"time": "17:42:19", "end": "18:03:54", "kind": "WISE_LABOR", "id": "TASK-535963", "type": "PICK", "status": "END_ESTIMATED", "ref": "(no ref)", "source": "general-task"}]}, "Mo Filimaua": {"user": "Mo Filimaua", "et": 0, "tasks": 1, "events": 1, "hours": 6.22, "hourly": [{"h": 0, "et": 0, "mins": 60.0, "events": 1}, {"h": 1, "et": 0, "mins": 60.0, "events": 1}, {"h": 2, "et": 0, "mins": 60.0, "events": 1}, {"h": 3, "et": 0, "mins": 60.0, "events": 1}, {"h": 4, "et": 0, "mins": 60.0, "events": 1}, {"h": 5, "et": 0, "mins": 60.0, "events": 1}, {"h": 6, "et": 0, "mins": 13.2, "events": 1}, {"h": 7, "et": 0, "mins": 0.0, "events": 0}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 0, "mins": 0.0, "events": 0}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [{"from": "00:00", "to": "06:13", "mins": 373.2}], "gaps": [], "etGaps": [], "downtime": 0, "openHead": 0.0, "openTail": 1066.8, "rows": [{"time": "00:00:00", "end": "06:13:14", "kind": "WISE_LABOR", "id": "TASK-535932", "type": "LOAD", "status": "RECORDED", "ref": "ET-176436 / LOAD-65306", "source": "general-task"}]}, "Selena Esquivel": {"user": "Selena Esquivel", "et": 0, "tasks": 1, "events": 1, "hours": 6.63, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 0, "mins": 0.0, "events": 0}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 0, "mins": 0.0, "events": 0}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 38.1, "events": 1}, {"h": 18, "et": 0, "mins": 60.0, "events": 1}, {"h": 19, "et": 0, "mins": 60.0, "events": 1}, {"h": 20, "et": 0, "mins": 60.0, "events": 1}, {"h": 21, "et": 0, "mins": 60.0, "events": 1}, {"h": 22, "et": 0, "mins": 60.0, "events": 1}, {"h": 23, "et": 0, "mins": 60.0, "events": 1}], "intervals": [{"from": "17:21", "to": "23:59", "mins": 398.1}], "gaps": [], "etGaps": [], "downtime": 0, "openHead": 1041.9, "openTail": 0.0, "rows": [{"time": "17:21:54", "end": "23:59:59", "kind": "WISE_LABOR", "id": "TASK-535996", "type": "LOAD", "status": "RECORDED", "ref": "ET-176478 / LOAD-65316", "source": "general-task"}]}, "TREVOR BELL": {"user": "TREVOR BELL", "et": 0, "tasks": 15, "events": 15, "hours": 2.46, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 0, "mins": 9.3, "events": 1}, {"h": 8, "et": 0, "mins": 0.1, "events": 1}, {"h": 9, "et": 0, "mins": 28.3, "events": 1}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 47.0, "events": 1}, {"h": 13, "et": 0, "mins": 32.5, "events": 1}, {"h": 14, "et": 0, "mins": 21.4, "events": 1}, {"h": 15, "et": 0, "mins": 5.1, "events": 1}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 3.8, "events": 1}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [{"from": "07:47", "to": "07:55", "mins": 8.7}, {"from": "07:59", "to": "08:00", "mins": 0.7}, {"from": "09:01", "to": "09:29", "mins": 28.0}, {"from": "09:52", "to": "09:52", "mins": 0.3}, {"from": "12:13", "to": "13:25", "mins": 72.5}, {"from": "13:35", "to": "13:37", "mins": 2.0}, {"from": "13:40", "to": "13:45", "mins": 4.8}, {"from": "14:11", "to": "14:32", "mins": 20.8}, {"from": "14:34", "to": "14:35", "mins": 0.3}, {"from": "14:39", "to": "14:39", "mins": 0.3}, {"from": "15:26", "to": "15:30", "mins": 4.9}, {"from": "15:34", "to": "15:34", "mins": 0.2}, {"from": "18:02", "to": "18:05", "mins": 3.8}], "gaps": [{"from": "08:00", "to": "09:01", "mins": 61.0}, {"from": "09:29", "to": "09:52", "mins": 23.6}, {"from": "09:52", "to": "12:13", "mins": 140.1}, {"from": "13:45", "to": "14:11", "mins": 25.8}, {"from": "14:39", "to": "15:26", "mins": 46.2}, {"from": "15:34", "to": "18:02", "mins": 147.3}], "etGaps": [], "downtime": 444.0, "openHead": 467.2, "openTail": 354.1, "rows": [{"time": "07:47:14", "end": "07:55:54", "kind": "WISE_LABOR", "id": "TASK-535920", "type": "RECEIVE", "status": "RECORDED", "ref": "ET-176428 / RN-32409", "source": "general-task"}, {"time": "07:59:23", "end": "08:00:07", "kind": "WISE_LABOR", "id": "TASK-535940", "type": "PUT_AWAY", "status": "RECORDED", "ref": "RN-32409", "source": "general-task"}, {"time": "09:01:04", "end": "09:29:03", "kind": "WISE_LABOR", "id": "TASK-535962", "type": "RECEIVE", "status": "RECORDED", "ref": "ET-176446 / RN-32424", "source": "general-task"}, {"time": "09:52:39", "end": "09:52:56", "kind": "WISE_LABOR", "id": "TASK-535968", "type": "PUT_AWAY", "status": "RECORDED", "ref": "RN-32424", "source": "general-task"}, {"time": "12:13:03", "end": "13:25:36", "kind": "WISE_LABOR", "id": "TASK-535939", "type": "RECEIVE", "status": "RECORDED", "ref": "ET-176451 / RN-32407", "source": "general-task"}, {"time": "12:36:46", "end": "12:41:56", "kind": "WISE_LABOR", "id": "TASK-535981", "type": "PUT_AWAY", "status": "RECORDED", "ref": "RN-32119", "source": "general-task"}, {"time": "12:37:31", "end": "12:38:07", "kind": "WISE_LABOR", "id": "TASK-535980", "type": "PUT_AWAY", "status": "RECORDED", "ref": "RN-32392", "source": "general-task"}, {"time": "13:35:42", "end": "13:37:44", "kind": "WISE_LABOR", "id": "TASK-535985", "type": "PUT_AWAY", "status": "RECORDED", "ref": "RN-32407", "source": "general-task"}, {"time": "13:40:55", "end": "13:45:46", "kind": "WISE_LABOR", "id": "TASK-535983", "type": "RECEIVE", "status": "RECORDED", "ref": "ET-176470 / RN-32419", "source": "general-task"}, {"time": "14:11:36", "end": "14:32:22", "kind": "WISE_LABOR", "id": "TASK-535988", "type": "RECEIVE", "status": "RECORDED", "ref": "ET-176468 / RN-32400", "source": "general-task"}, {"time": "14:34:41", "end": "14:35:01", "kind": "WISE_LABOR", "id": "TASK-535986", "type": "PUT_AWAY", "status": "RECORDED", "ref": "RN-32419", "source": "general-task"}, {"time": "14:39:33", "end": "14:39:50", "kind": "WISE_LABOR", "id": "TASK-535989", "type": "PUT_AWAY", "status": "RECORDED", "ref": "RN-32400", "source": "general-task"}, {"time": "15:26:02", "end": "15:30:55", "kind": "WISE_LABOR", "id": "TASK-535990", "type": "RECEIVE", "status": "RECORDED", "ref": "ET-176476 / RN-32418", "source": "general-task"}, {"time": "15:34:34", "end": "15:34:48", "kind": "WISE_LABOR", "id": "TASK-535991", "type": "PUT_AWAY", "status": "RECORDED", "ref": "RN-32418", "source": "general-task"}, {"time": "18:02:07", "end": "18:05:52", "kind": "WISE_LABOR", "id": "TASK-536015", "type": "PUT_AWAY", "status": "RECORDED", "ref": "RN-32287", "source": "general-task"}]}, "Tupu Taufete’e": {"user": "Tupu Taufete’e", "et": 0, "tasks": 4, "events": 4, "hours": 2.48, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 19.8, "events": 1}, {"h": 7, "et": 0, "mins": 35.9, "events": 1}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 0, "mins": 4.1, "events": 1}, {"h": 10, "et": 0, "mins": 51.2, "events": 1}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 33.2, "events": 1}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 4.9, "events": 1}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [{"from": "06:40", "to": "07:35", "mins": 55.6}, {"from": "09:55", "to": "10:51", "mins": 55.3}, {"from": "16:21", "to": "16:54", "mins": 33.2}, {"from": "18:04", "to": "18:09", "mins": 4.9}], "gaps": [{"from": "07:35", "to": "09:55", "mins": 140.0}, {"from": "10:51", "to": "16:21", "mins": 330.4}, {"from": "16:54", "to": "18:04", "mins": 70.1}], "etGaps": [], "downtime": 540.5, "openHead": 400.2, "openTail": 350.2, "rows": [{"time": "06:40:14", "end": "07:35:51", "kind": "WISE_LABOR", "id": "TASK-535907", "type": "PICK", "status": "RECORDED", "ref": "(no ref)", "source": "general-task"}, {"time": "09:55:53", "end": "10:51:10", "kind": "WISE_LABOR", "id": "TASK-535903", "type": "PICK", "status": "END_ESTIMATED", "ref": "(no ref)", "source": "general-task"}, {"time": "16:21:37", "end": "16:54:47", "kind": "WISE_LABOR", "id": "TASK-535995", "type": "LOAD", "status": "RECORDED", "ref": "ET-176461 / LOAD-65332", "source": "general-task"}, {"time": "18:04:52", "end": "18:09:48", "kind": "WISE_LABOR", "id": "TASK-535999", "type": "LOAD", "status": "END_ESTIMATED", "ref": "ET-176480 / LOAD-65335", "source": "general-task"}]}, "Vincent Kosier": {"user": "Vincent Kosier", "et": 0, "tasks": 4, "events": 4, "hours": 3.13, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 0, "mins": 56.2, "events": 1}, {"h": 8, "et": 0, "mins": 60.0, "events": 1}, {"h": 9, "et": 0, "mins": 17.3, "events": 1}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 24.4, "events": 1}, {"h": 17, "et": 0, "mins": 6.7, "events": 1}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 23.4, "events": 1}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [{"from": "07:01", "to": "07:34", "mins": 32.8}, {"from": "07:36", "to": "09:17", "mins": 100.7}, {"from": "16:35", "to": "17:06", "mins": 31.1}, {"from": "19:14", "to": "19:38", "mins": 23.4}], "gaps": [{"from": "09:17", "to": "16:35", "mins": 438.4}, {"from": "17:06", "to": "19:14", "mins": 128.1}], "etGaps": [], "downtime": 566.5, "openHead": 421.6, "openTail": 261.8, "rows": [{"time": "07:01:39", "end": "07:34:24", "kind": "WISE_LABOR", "id": "TASK-535904", "type": "PICK", "status": "RECORDED", "ref": "(no ref)", "source": "general-task"}, {"time": "07:36:32", "end": "09:17:16", "kind": "WISE_LABOR", "id": "TASK-535906", "type": "PICK", "status": "RECORDED", "ref": "(no ref)", "source": "general-task"}, {"time": "16:35:37", "end": "17:06:43", "kind": "WISE_LABOR", "id": "TASK-535993", "type": "LOAD", "status": "RECORDED", "ref": "ET-176465 / LOAD-65323", "source": "general-task"}, {"time": "19:14:49", "end": "19:38:13", "kind": "WISE_LABOR", "id": "TASK-536013", "type": "LOAD", "status": "RECORDED", "ref": "ET-176481 / LOAD-65331", "source": "general-task"}]}, "Whitney evanovich": {"user": "Whitney evanovich", "et": 0, "tasks": 2, "events": 2, "hours": 1.36, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 0, "mins": 0.0, "events": 0}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 0, "mins": 0.0, "events": 0}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 32.0, "events": 1}, {"h": 18, "et": 0, "mins": 37.6, "events": 1}, {"h": 19, "et": 0, "mins": 11.9, "events": 1}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [{"from": "17:25", "to": "17:57", "mins": 32.0}, {"from": "18:22", "to": "19:11", "mins": 49.5}], "gaps": [{"from": "17:57", "to": "18:22", "mins": 25.1}], "etGaps": [], "downtime": 25.1, "openHead": 1045.3, "openTail": 288.1, "rows": [{"time": "17:25:17", "end": "17:57:18", "kind": "WISE_LABOR", "id": "TASK-535909", "type": "PICK", "status": "END_ESTIMATED", "ref": "(no ref)", "source": "general-task"}, {"time": "18:22:26", "end": "19:11:56", "kind": "WISE_LABOR", "id": "TASK-535908", "type": "PICK", "status": "END_ESTIMATED", "ref": "(no ref)", "source": "general-task"}]}, "jkosier": {"user": "jkosier", "et": 6, "tasks": 0, "events": 6, "hours": 0.0, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 1, "mins": 0.0, "events": 1}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 2, "mins": 0.0, "events": 2}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 3, "mins": 0.0, "events": 3}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [], "gaps": [], "etGaps": [{"from": "07:56", "to": "09:03", "mins": 66.2}, {"from": "09:03", "to": "09:32", "mins": 29.4}, {"from": "09:32", "to": "16:08", "mins": 395.6}], "downtime": 0, "openHead": 0, "openTail": 0, "rows": [{"time": "07:56:56", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176452", "type": "PRE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-65302", "source": "MANUAL_CHECK_IN"}, {"time": "09:03:09", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176455", "type": "PRE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-65304", "source": "MANUAL_CHECK_IN"}, {"time": "09:32:36", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176456", "type": "PRE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-65308", "source": "MANUAL_CHECK_IN"}, {"time": "16:08:11", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176478", "type": "PRE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-65316", "source": "MANUAL_CHECK_IN"}, {"time": "16:09:18", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176479", "type": "PRE_LOAD", "status": "DOCK_CHECKED_IN", "ref": "LOAD-65334", "source": "MANUAL_CHECK_IN"}, {"time": "16:10:19", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176480", "type": "PRE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-65335", "source": "MANUAL_CHECK_IN"}]}, "johollingsworth": {"user": "johollingsworth", "et": 9, "tasks": 0, "events": 9, "hours": 0.0, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 4, "mins": 0.0, "events": 4}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 1, "mins": 0.0, "events": 1}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 0, "mins": 0.0, "events": 0}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 0, "mins": 0.0, "events": 0}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 1, "mins": 0.0, "events": 1}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 3, "mins": 0.0, "events": 3}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [], "gaps": [], "etGaps": [{"from": "03:48", "to": "05:42", "mins": 113.8}, {"from": "05:42", "to": "20:21", "mins": 879.5}, {"from": "20:21", "to": "22:09", "mins": 107.8}, {"from": "22:19", "to": "22:52", "mins": 33.7}], "downtime": 0, "openHead": 0, "openTail": 0, "rows": [{"time": "03:21:14", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176441", "type": "DROP_OFF_DELIVERY", "status": "DROPPING_OFF_DELIVERY", "ref": "EQP-343679 / 54144", "source": "MANUAL_CHECK_IN"}, {"time": "03:40:32", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176442", "type": "DROP_OFF_DELIVERY", "status": "DROPPING_OFF_DELIVERY", "ref": "EQP-368809 / J10240", "source": "MANUAL_CHECK_IN"}, {"time": "03:43:06", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176443", "type": "PICK_UP_PRELOAD", "status": "PICKING_UP_PRELOAD", "ref": "LOAD-65329", "source": "MANUAL_CHECK_IN"}, {"time": "03:48:17", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176444", "type": "PICK_UP_PRELOAD", "status": "PICKING_UP_PRELOAD", "ref": "LOAD-65299", "source": "MANUAL_CHECK_IN"}, {"time": "05:42:03", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176445", "type": "PICK_UP_PRELOAD", "status": "PICKING_UP_PRELOAD", "ref": "LOAD-65306", "source": "MANUAL_CHECK_IN"}, {"time": "20:21:32", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176482", "type": "DROP_OFF_DELIVERY", "status": "NEED_WINDOW_CHECK_IN", "ref": "(no ref)", "source": "MANUAL_CHECK_IN"}, {"time": "22:09:23", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176483", "type": "DROP_OFF_DELIVERY", "status": "DROPPING_OFF_DELIVERY", "ref": "RN-32131", "source": "MANUAL_CHECK_IN"}, {"time": "22:19:13", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176484", "type": "PICK_UP_PRELOAD", "status": "PICKING_UP_PRELOAD", "ref": "LOAD-65309", "source": "MANUAL_CHECK_IN"}, {"time": "22:52:54", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176485", "type": "DROP_OFF_DELIVERY", "status": "DROPPING_OFF_DELIVERY", "ref": "EQP-398976 / 233988", "source": "MANUAL_CHECK_IN"}]}, "mijimenez": {"user": "mijimenez", "et": 13, "tasks": 0, "events": 13, "hours": 0.0, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 4, "mins": 0.0, "events": 4}, {"h": 8, "et": 1, "mins": 0.0, "events": 1}, {"h": 9, "et": 2, "mins": 0.0, "events": 2}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 1, "mins": 0.0, "events": 1}, {"h": 12, "et": 1, "mins": 0.0, "events": 1}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 1, "mins": 0.0, "events": 1}, {"h": 15, "et": 2, "mins": 0.0, "events": 2}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 1, "mins": 0.0, "events": 1}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [], "gaps": [], "etGaps": [{"from": "07:54", "to": "08:38", "mins": 44.0}, {"from": "08:38", "to": "09:02", "mins": 24.7}, {"from": "09:02", "to": "09:59", "mins": 56.2}, {"from": "09:59", "to": "11:44", "mins": 105.3}, {"from": "11:44", "to": "12:35", "mins": 50.9}, {"from": "12:35", "to": "14:19", "mins": 104.1}, {"from": "14:19", "to": "15:08", "mins": 49.3}, {"from": "15:20", "to": "17:28", "mins": 128.0}], "downtime": 0, "openHead": 0, "openTail": 0, "rows": [{"time": "07:38:34", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176448", "type": "DROP_OFF_RECEIVING", "status": "NEED_WINDOW_CHECK_IN", "ref": "(no ref)", "source": "MANUAL_CHECK_IN"}, {"time": "07:44:48", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176449", "type": "DROP_OFF_RECEIVING", "status": "NEED_WINDOW_CHECK_IN", "ref": "(no ref)", "source": "MANUAL_CHECK_IN"}, {"time": "07:51:47", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176450", "type": "DROP_OFF_RECEIVING", "status": "WINDOW_CHECKED_IN", "ref": "RN-32360", "source": "MANUAL_CHECK_IN"}, {"time": "07:54:02", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176451", "type": "DROP_OFF_RECEIVING", "status": "DOCK_CHECKED_OUT", "ref": "RN-32407", "source": "MANUAL_CHECK_IN"}, {"time": "08:38:05", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176453", "type": "LIVE_DELIVERY", "status": "NEED_WINDOW_CHECK_IN", "ref": "(no ref)", "source": "MANUAL_CHECK_IN"}, {"time": "09:02:46", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176454", "type": "LIVE_DELIVERY", "status": "NEED_WINDOW_CHECK_IN", "ref": "(no ref)", "source": "MANUAL_CHECK_IN"}, {"time": "09:59:00", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176457", "type": "LIVE_DELIVERY", "status": "NEED_WINDOW_CHECK_IN", "ref": "(no ref)", "source": "MANUAL_CHECK_IN"}, {"time": "11:44:16", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176463", "type": "LIVE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-65305", "source": "MANUAL_CHECK_IN"}, {"time": "12:35:10", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176467", "type": "LIVE_DELIVERY", "status": "NEED_WINDOW_CHECK_IN", "ref": "(no ref)", "source": "MANUAL_CHECK_IN"}, {"time": "14:19:18", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176473", "type": "DROP_OFF_DELIVERY", "status": "DROPPING_OFF_DELIVERY", "ref": "RN-32443", "source": "MANUAL_CHECK_IN"}, {"time": "15:08:35", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176475", "type": "LIVE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-65317", "source": "MANUAL_CHECK_IN"}, {"time": "15:20:01", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176476", "type": "DROP_OFF_RECEIVING", "status": "DOCK_CHECKED_OUT", "ref": "RN-32418", "source": "MANUAL_CHECK_IN"}, {"time": "17:28:00", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176481", "type": "LIVE_LOAD", "status": "DOCK_CHECKED_OUT", "ref": "LOAD-65331 / APPT-104008", "source": "MANUAL_CHECK_IN"}]}, "sesquivel": {"user": "sesquivel", "et": 4, "tasks": 0, "events": 4, "hours": 0.0, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 1, "mins": 0.0, "events": 1}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 0, "mins": 0.0, "events": 0}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 1, "mins": 0.0, "events": 1}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 0, "mins": 0.0, "events": 0}, {"h": 14, "et": 1, "mins": 0.0, "events": 1}, {"h": 15, "et": 1, "mins": 0.0, "events": 1}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [], "gaps": [], "etGaps": [{"from": "07:33", "to": "11:25", "mins": 231.8}, {"from": "11:25", "to": "14:59", "mins": 214.2}, {"from": "14:59", "to": "15:58", "mins": 59.0}], "downtime": 0, "openHead": 0, "openTail": 0, "rows": [{"time": "07:33:16", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176447", "type": "LIVE_LOAD", "status": "PRE_ENTRY", "ref": "LOAD-65331", "source": "PRE_CHECKIN"}, {"time": "11:25:06", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176462", "type": "LIVE_LOAD", "status": "PRE_ENTRY", "ref": "LOAD-65332", "source": "PRE_CHECKIN"}, {"time": "14:59:18", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176474", "type": "DROP_OFF_DELIVERY", "status": "DROPPING_OFF_DELIVERY", "ref": "RN-32346", "source": "MANUAL_CHECK_IN"}, {"time": "15:58:20", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176477", "type": "DROP_OFF_DELIVERY", "status": "DROPPING_OFF_DELIVERY", "ref": "RN-32447", "source": "MANUAL_CHECK_IN"}]}, "wevanovich": {"user": "wevanovich", "et": 1, "tasks": 0, "events": 1, "hours": 0.0, "hourly": [{"h": 0, "et": 0, "mins": 0.0, "events": 0}, {"h": 1, "et": 0, "mins": 0.0, "events": 0}, {"h": 2, "et": 0, "mins": 0.0, "events": 0}, {"h": 3, "et": 0, "mins": 0.0, "events": 0}, {"h": 4, "et": 0, "mins": 0.0, "events": 0}, {"h": 5, "et": 0, "mins": 0.0, "events": 0}, {"h": 6, "et": 0, "mins": 0.0, "events": 0}, {"h": 7, "et": 0, "mins": 0.0, "events": 0}, {"h": 8, "et": 0, "mins": 0.0, "events": 0}, {"h": 9, "et": 0, "mins": 0.0, "events": 0}, {"h": 10, "et": 0, "mins": 0.0, "events": 0}, {"h": 11, "et": 0, "mins": 0.0, "events": 0}, {"h": 12, "et": 0, "mins": 0.0, "events": 0}, {"h": 13, "et": 1, "mins": 0.0, "events": 1}, {"h": 14, "et": 0, "mins": 0.0, "events": 0}, {"h": 15, "et": 0, "mins": 0.0, "events": 0}, {"h": 16, "et": 0, "mins": 0.0, "events": 0}, {"h": 17, "et": 0, "mins": 0.0, "events": 0}, {"h": 18, "et": 0, "mins": 0.0, "events": 0}, {"h": 19, "et": 0, "mins": 0.0, "events": 0}, {"h": 20, "et": 0, "mins": 0.0, "events": 0}, {"h": 21, "et": 0, "mins": 0.0, "events": 0}, {"h": 22, "et": 0, "mins": 0.0, "events": 0}, {"h": 23, "et": 0, "mins": 0.0, "events": 0}], "intervals": [], "gaps": [], "etGaps": [], "downtime": 0, "openHead": 0, "openTail": 0, "rows": [{"time": "13:12:49", "end": "", "kind": "ENTRY_TICKET", "id": "ET-176470", "type": "DROP_OFF_RECEIVING", "status": "DOCK_CHECKED_OUT", "ref": "RN-32419", "source": "MANUAL_CHECK_IN"}]}}, "stats": {"mostActive": "TREVOR BELL", "mostActiveEvents": 15, "activeUsers": 18, "worstGapUser": "Vincent Kosier", "worstGap": 438.4, "worstGapCount": 2, "worstDowntime": 566.5, "totalHours": 72.63, "entryTickets": 42, "laborTasks": 51}}], "rollup": [{"facility": "LT_F22", "label": "Lincoln — LT_F22", "user": "jasataraka", "hours": 0.0, "et": 1, "tasks": 0}, {"facility": "LT_F22", "label": "Lincoln — LT_F22", "user": "kmaningo", "hours": 0.0, "et": 7, "tasks": 0}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "FRANCISCO GUZMAN", "hours": 22.45, "et": 0, "tasks": 1}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "ELIZABETH GARCIA", "hours": 14.64, "et": 0, "tasks": 3}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "Selena Esquivel", "hours": 6.63, "et": 0, "tasks": 1}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "Mary Smothers", "hours": 6.53, "et": 0, "tasks": 9}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "Mo Filimaua", "hours": 6.22, "et": 0, "tasks": 1}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "Joevan Kosier", "hours": 5.56, "et": 0, "tasks": 7}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "Vincent Kosier", "hours": 3.13, "et": 0, "tasks": 4}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "Tupu Taufete’e", "hours": 2.48, "et": 0, "tasks": 4}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "TREVOR BELL", "hours": 2.46, "et": 0, "tasks": 15}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "Whitney evanovich", "hours": 1.36, "et": 0, "tasks": 2}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "CE'SAR CORNELIO", "hours": 0.88, "et": 0, "tasks": 3}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "Lau Livigisitone", "hours": 0.29, "et": 0, "tasks": 1}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "Driver self-check-in (no user)", "hours": 0.0, "et": 9, "tasks": 0}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "jkosier", "hours": 0.0, "et": 6, "tasks": 0}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "johollingsworth", "hours": 0.0, "et": 9, "tasks": 0}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "mijimenez", "hours": 0.0, "et": 13, "tasks": 0}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "sesquivel", "hours": 0.0, "et": 4, "tasks": 0}, {"facility": "LT_F14", "label": "Tacoma — LT_F14", "user": "wevanovich", "hours": 0.0, "et": 1, "tasks": 0}]};
+/* ---------- data ---------- */
+/* [entryId, HH:MM:SS, user, source, status, ref, location, carrierOrEquipment] */
+const T_F14 = [
+["ET-176906","17:38:21","sesquivel","MANUAL_CHECK_IN","NEED_WINDOW_CHECK_IN","RN-32428","-","EQP-404080 / 316046"],
+["ET-176905","17:34:58","sesquivel","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","RN-32423","Dock 4","EQP-404081 / 284613"],
+["ET-176904","17:33:17","sesquivel","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","RN-32408","Dock 3","EQP-403957 / AZNU215948"],
+["ET-176903","17:02:19","(self)","SELF_CHECKIN","GATE_CHECKED_IN","LOAD-65446","-","JACKO LOGISTICS LLC"],
+["ET-176902","16:48:04","(self)","SELF_CHECKIN","DOCK_CHECKED_OUT","LOAD-65452","Dock 17","10XLOGISTICS"],
+["ET-176901","16:21:25","(self)","SELF_CHECKIN","DOCK_CHECKED_OUT","LOAD-65466","Dock 17","EAGLE FLY LLC"],
+["ET-176900","16:05:09","sesquivel","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32440","Dock 58","EQP-403864 / 354078"],
+["ET-176899","15:44:38","(self)","SELF_CHECKIN","GATE_CHECKED_IN","RN-32536","Yard 522","PEPSI NORTHWEST BEVERAGES LLC"],
+["ET-176898","15:39:36","(self)","SELF_CHECKIN","GATE_CHECKED_IN","RN-32535","Yard 521","PEPSI NORTHWEST BEVERAGES LLC"],
+["ET-176897","15:30:17","(self)","SELF_CHECKIN","DOCK_CHECKED_OUT","LOAD-65458","Dock 17","K&K TRUCKING MONTANA LLC"],
+["ET-176896","14:30:43","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65394","Dock 21","TGR LOGISTICS INC"],
+["ET-176895","14:29:02","sesquivel","MANUAL_CHECK_IN","NEED_WINDOW_CHECK_IN","-","-","EQP-404038 / J560019"],
+["ET-176894","14:18:50","ypuma","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","RN-32519","Dock 42","EQP-404038 / J560019"],
+["ET-176893","14:17:02","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32420","Dock 41","EQP-403892 / 303307"],
+["ET-176892","14:15:48","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32375","Dock 58","EQP-403878 / 332671"],
+["ET-176891","14:11:00","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32362","Dock 51","EQP-403893 / JBHU315444"],
+["ET-176890","14:00:58","sesquivel","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32325","Dock 5","EQP-405490 / 212336"],
+["ET-176889","13:59:49","sesquivel","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32325","Dock 1","AMAZON LOGISTICS INC"],
+["ET-176888","13:57:41","sesquivel","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32416","Dock 31","EQP-403375 / 314644"],
+["ET-176887","13:55:58","sesquivel","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32513","Dock 3","EQP-403488 / 560027"],
+["ET-176886","13:54:12","sesquivel","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-50220","Dock 7","EQP-403542 / 276553"],
+["ET-176885","13:17:12","(self)","SELF_CHECKIN","GATE_CHECKED_IN","LOAD-65429","Yard 310","T-W TRANSPORT INC"],
+["ET-176884","12:55:08","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65451","Dock 12","RXO CAPACITY SOLUTIONS LLC"],
+["ET-176883","12:41:34","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65449","Dock 10","RXO CAPACITY SOLUTIONS LLC"],
+["ET-176882","12:27:45","ypuma","MANUAL_CHECK_IN","NEED_WINDOW_CHECK_IN","-","-","SHIP LDI"],
+["ET-176881","11:57:55","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32518","Dock 24","RXO CAPACITY SOLUTIONS LLC"],
+["ET-176880","11:51:49","ypuma","MANUAL_CHECK_IN","REJECTED","-","-","SUPPOSED TO BE LIVE"],
+["ET-176879","11:33:47","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65450","Dock 16","RXO Capacity Solutions"],
+["ET-176878","11:24:31","ypuma","MANUAL_CHECK_IN","DROPPING_OFF_EMPTY","-","Drop 394","TWTN"],
+["ET-176877","11:09:54","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32395","Dock 6","EQP-396799 / JHBU569469"],
+["ET-176876","10:45:30","ypuma","MANUAL_CHECK_IN","DROPPING_OFF_DELIVERY","RN-32529","Drop 373","PEPSI NORTHWEST BEVERAGES LLC"],
+["ET-176875","10:40:32","ypuma","MANUAL_CHECK_IN","DROPPING_OFF_DELIVERY","RN-32526","Drop 379","PEPSI NORTHWEST BEVERAGES LLC"],
+["ET-176874","10:29:37","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65448","Dock 16","LYNDEN DOOR TRUCKING"],
+["ET-176873","10:23:23","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_IN","LOAD-65464","Dock 7","EQP-405256 / J551278"],
+["ET-176872","10:22:15","ypuma","MANUAL_CHECK_IN","DROPPING_OFF_DELIVERY","RN-32523","Drop 173","PEPSI NORTHWEST BEVERAGES LLC"],
+["ET-176871","10:12:20","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32458","Dock 39","EQP-400280 / 55057"],
+["ET-176870","10:05:34","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32482","Dock 37","EQP-400852 / 53167"],
+["ET-176869","09:53:39","jkosier","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","LOAD-65465","Dock 21","EQP-405213 / 84103S"],
+["ET-176868","09:52:21","jkosier","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","LOAD-65463","Dock 19","EQP-405211 / 56067"],
+["ET-176867","09:51:29","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65462","Dock 24","EQP-405210 / J10082"],
+["ET-176866","09:50:31","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_IN","LOAD-65461","Dock 5","EQP-405209 / 240085"],
+["ET-176865","09:49:24","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_IN","LOAD-65460","Dock 6","EQP-405206 / J10232"],
+["ET-176864","09:31:47","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32350","Dock 28","EQP-399778 / JBHU270951"],
+["ET-176863","09:16:11","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-50211","Dock 3","EQP-405183 / 244267"],
+["ET-176862","08:46:15","ypuma","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","RN-32430","Dock 26","EQP-405159 / 567375"],
+["ET-176861","08:44:08","ypuma","MANUAL_CHECK_IN","DROPPING_OFF_DELIVERY","RN-32430","Dock 26","JB HUNT"],
+["ET-176860","08:31:04","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32364","Dock 4","EQP-405132 / 341565"],
+["ET-176859","08:30:43","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65446","Dock 20","EQP-405130 / 55072"],
+["ET-176858","08:29:17","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65427","Dock 22","EQP-405127 / 85403S"],
+["ET-176857","08:26:24","jkosier","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","LOAD-65429","Dock 23","EQP-405123 / 85183S"],
+["ET-176856","08:22:50","ypuma","MANUAL_CHECK_IN","DOCK_CHECKED_OUT","RN-32522","Dock 1","EQP-396450 / J10234"],
+["ET-176855","07:55:00","sesquivel","MANUAL_CHECK_IN","DROPPING_OFF_DELIVERY","RN-32426","Dock 15","JB Hunt"],
+["ET-176854","07:35:37","(self)","SELF_CHECKIN","GATE_CHECKED_IN","LOAD-65428","Dock 3","LYNDEN DOOR TRUCKING"],
+["ET-176853","07:30:40","sesquivel","MANUAL_CHECK_IN","DROPPING_OFF_DELIVERY","RN-32534","Dock 7","PEPSI NORTHWEST BEVERAGES LLC"],
+["ET-176852","07:09:22","(self)","SELF_CHECKIN","DOCK_CHECKED_OUT","RN-32527","Dock 56","ROYAL JATT TRANSPORT INC"]
+];
+const T_F22 = [
+["ET-807568","11:37:00","jasataraka","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","RN-7185","Dock 43","Ruan / JBHU237254 / APPT-6002075"],
+["ET-807567","11:34:49","jasataraka","MANUAL_CHECK_IN","WINDOW_CHECKED_IN","RN-7213","Dock 45","Ruan / JBHU313457 / APPT-6002080"]
+];
 
-const $ = (s)=>document.querySelector(s);
-const pad = (n)=>String(n).padStart(2,'0');
-const hhmm = (m)=> m>=60 ? `${Math.floor(m/60)}h ${pad(Math.round(m%60))}m` : `${Math.round(m)}m`;
+const FAC = {
+  LT_F14: { name:"Tacoma", label:"Tacoma — LT_F14", startMin:0,    endMin:1440, windowText:"2026-12-29 00:00:00 – 23:59:59 PT", rows:T_F14 },
+  LT_F22: { name:"Lincoln", label:"Lincoln — LT_F22", startMin:420,  endMin:990,  windowText:"2026-12-29 07:00:00 – 16:30:00 PT", rows:T_F22 }
+};
+const SELF = "(self)";
+const SELF_LABEL = "Driver self check-in (no WISE user)";
 
-const facSel = $('#fac'), usrSel = $('#usr');
-DATA.facilities.forEach(f=>{
-  const o=document.createElement('option'); o.value=f.id; o.textContent=f.label; facSel.appendChild(o);
-});
-const state = {fac: DATA.facilities[0].id, user: null};
-const facility = ()=> DATA.facilities.find(f=>f.id===state.fac);
+/* ---------- helpers ---------- */
+const toMin = hms => { const [h,m,s]=hms.split(":").map(Number); return h*60+m+s/60; };
+const fmtDur = mins => {
+  const t=Math.round(mins), h=Math.floor(t/60), m=t%60;
+  return (h>0? h+"h ":"") + m + "m";
+};
+const pad = n => String(n).padStart(2,"0");
+const hhmm = mins => pad(Math.floor(mins/60))+":"+pad(Math.floor(mins%60));
 
-function hours(){ const f=facility(); const out=[];
-  for(let h=f.startHour; h<f.endHour; h++) out.push(h); return out; }
-
-function heatColor(v){
-  if(!v) return 'transparent';
-  const a = Math.min(1, 0.16 + v*0.16);
-  return `rgba(78,161,255,${a.toFixed(2)})`;
+function eventsFor(fac){
+  const f=FAC[fac];
+  return f.rows.map(r=>({
+    entryId:r[0], time:r[1], min:toMin(r[1]), user:r[2], source:r[3],
+    status:r[4], ref:r[5], loc:r[6], carrier:r[7], facility:fac
+  })).filter(e=>e.min>=f.startMin && e.min<f.endMin)
+    .sort((a,b)=>a.min-b.min);
 }
 
-function renderFacilities(){
-  const f = facility();
-  $('#scope').textContent = `${f.label} · window ${f.window[0]}–${f.window[1]} PT · ${f.day}`;
-  const prev = state.user;
-  usrSel.innerHTML='';
-  f.users.forEach(u=>{
-    const o=document.createElement('option'); o.value=u; o.textContent=u; usrSel.appendChild(o);
-  });
-  state.user = (prev && f.users.includes(prev)) ? prev : f.users[0];
-  usrSel.value = state.user;
-  renderAll();
-}
-
-function renderStats(){
-  const f=facility(), s=f.stats, box=$('#stats');
-  const mostGap = s.worstGapUser
-     ? `${s.worstGapUser}` : 'None recorded';
-  const mostGapSub = s.worstGapUser
-     ? `${s.worstGapCount} gap(s) >20 min · largest ${hhmm(s.worstGap)} · ${hhmm(s.worstDowntime)} total`
-     : 'No WISE labor intervals to measure gaps against';
-  box.innerHTML = `
-   <div class="card"><div class="k">User with most activity</div>
-     <div class="v">${s.mostActive ?? '—'}</div>
-     <div class="s">${s.mostActiveEvents} activity records (entry tickets + WISE task segments)</div></div>
-   <div class="card"><div class="k">Active users</div>
-     <div class="v">${s.activeUsers}</div>
-     <div class="s">${s.entryTickets} entry tickets · ${s.laborTasks} WISE labor task segments</div></div>
-   <div class="card"><div class="k">Most downtime &gt;20 min</div>
-     <div class="v">${mostGap}</div><div class="s">${mostGapSub}</div></div>
-   <div class="card"><div class="k">Total systematic labor hours</div>
-     <div class="v">${s.totalHours.toFixed(2)} h</div>
-     <div class="s">WISE task time only · de-overlapped · clipped to window</div></div>`;
-}
-
-function renderHeat(){
-  const f=facility(), hs=hours(), t=$('#heat');
-  $('#heatnote').textContent = '(cell = activity records in that hour; ◀ marks the selected user)';
-  let head = `<tr><th class="user">User</th>`;
-  hs.forEach(h=> head += `<th style="text-align:center">${pad(h)}</th>`);
-  head += `<th style="text-align:center">Total</th><th style="text-align:center">ET</th><th style="text-align:center">Labor h</th></tr>`;
-  let rows='';
-  f.users.slice().sort((a,b)=> f.perUser[b].events - f.perUser[a].events).forEach(u=>{
-    const p=f.perUser[u];
-    let r = `<tr class="${u===state.user?'sel':''}"><td class="user">${u}</td>`;
-    hs.forEach(h=>{
-      const d=p.hourly[h];
-      const v=d? d.events : 0;
-      const tip = d ? `${u} · ${pad(h)}:00 — ${d.et} entry ticket(s), ${Math.round(d.mins)} labor min` : '';
-      r += `<td class="cell" style="background:${heatColor(v)}" title="${tip}">${v||''}</td>`;
+function userStats(events){
+  const map=new Map();
+  events.forEach(e=>{ if(!map.has(e.user)) map.set(e.user,[]); map.get(e.user).push(e); });
+  const out=[];
+  map.forEach((list,user)=>{
+    list.sort((a,b)=>a.min-b.min);
+    const gaps=[];
+    for(let i=1;i<list.length;i++){
+      const g=list[i].min-list[i-1].min;
+      gaps.push({from:list[i-1], to:list[i], gap:g});
+    }
+    const big=gaps.filter(g=>g.gap>20);
+    out.push({
+      user, count:list.length, events:list,
+      first:list[0].min, last:list[list.length-1].min,
+      gaps, bigGaps:big,
+      downtimeBig: big.reduce((s,g)=>s+g.gap,0),
+      maxGap: gaps.reduce((m,g)=>Math.max(m,g.gap),0)
     });
-    r += `<td class="tot" style="text-align:center">${p.events}</td>
-          <td class="tot" style="text-align:center">${p.et}</td>
-          <td class="tot" style="text-align:center">${p.hours.toFixed(2)}</td></tr>`;
-    rows += r;
   });
-  t.innerHTML = head + rows;
+  out.sort((a,b)=> b.count-a.count || a.user.localeCompare(b.user));
+  return out;
 }
 
-function renderTimeline(){
-  const f=facility(), p=f.perUser[state.user], hs=hours();
-  $('#tlTitle').textContent = `— ${state.user}`;
-  if(!p){ $('#timeline').innerHTML='<div class="empty">No data.</div>'; return; }
-  const max = Math.max(1, ...hs.map(h=>p.hourly[h]?p.hourly[h].mins:0));
-  let bars='', labs='', ets='';
-  hs.forEach(h=>{
-    const d=p.hourly[h]||{mins:0,et:0};
-    const px = d.mins>0 ? Math.max(3, Math.round(d.mins/max*110)) : 0;
-    bars += `<div class="col" title="${pad(h)}:00 — ${Math.round(d.mins)} labor min, ${d.et} ET">
-       ${d.mins>0?`<div class="bar" style="height:${px}px"></div>`:`<div class="bar zero"></div>`}</div>`;
-    labs += `<div class="lb2">${pad(h)}</div>`;
-    ets  += `<div class="et">${d.et?('●'+d.et):''}</div>`;
+/* ---------- render ---------- */
+const facSel=document.getElementById("facilitySel");
+const userSel=document.getElementById("userSel");
+
+function currentUserOptions(fac){
+  const stats=userStats(eventsFor(fac));
+  userSel.innerHTML="";
+  stats.forEach(s=>{
+    const o=document.createElement("option");
+    o.value=s.user;
+    o.textContent=(s.user===SELF? SELF_LABEL : s.user)+" ("+s.count+")";
+    userSel.appendChild(o);
   });
-  $('#timeline').innerHTML =
-    `<div class="tl" style="--cols:${hs.length}">${bars}</div>
-     <div class="tlaxis" style="--cols:${hs.length}">${ets}</div>
-     <div class="tlaxis" style="--cols:${hs.length}">${labs}</div>
-     <div class="muted" style="margin-top:10px;font-size:12px">
-       Bars = WISE labor minutes per hour (peak ${Math.round(max)} min). ● = entry tickets created in that hour.
-       Total systematic labor: <b>${p.hours.toFixed(2)} h</b> de-overlapped.
-     </div>`;
+  const firstNamed=stats.find(s=>s.user!==SELF);
+  userSel.value = firstNamed? firstNamed.user : (stats[0]? stats[0].user : "");
 }
 
-function renderGaps(){
-  const f=facility(), p=f.perUser[state.user];
-  $('#gapTitle').textContent = `— ${state.user}`;
-  if(!p){ $('#intervals').innerHTML='<div class="empty">No data.</div>'; $('#gaps').innerHTML=''; return; }
+function render(){
+  const fac=facSel.value, f=FAC[fac];
+  const events=eventsFor(fac);
+  const stats=userStats(events);
+  const named=stats.filter(s=>s.user!==SELF);
+  const total=named.reduce((s,x)=>s+x.count,0);
 
-  let iv = `<table><thead><tr><th>WISE labor interval (de-overlapped)</th><th>Minutes</th></tr></thead><tbody>`;
-  if(p.intervals.length){
-    p.intervals.forEach(i=> iv += `<tr><td>${i.from} – ${i.to}</td><td>${Math.round(i.mins)}</td></tr>`);
-  } else {
-    iv += `<tr><td colspan="2" class="muted">No WISE labor task time recorded in this window.</td></tr>`;
-  }
-  iv += `</tbody></table>
-    <div class="muted" style="margin-top:10px;font-size:12px">
-      First activity ${Math.round(p.openHead)} min after window start ·
-      last activity ${Math.round(p.openTail)} min before window end ·
-      ${p.et} entry ticket(s) · ${p.tasks} labor segment(s)
+  document.getElementById("winLabel").textContent=f.windowText;
+
+  /* ---- stat boxes ---- */
+  const top = named[0];
+  const mostDown = named.slice().sort((a,b)=> b.downtimeBig-a.downtimeBig)[0];
+  document.getElementById("stats").innerHTML = `
+    <div class="stat">
+      <div class="k">User with most activity</div>
+      <div class="v">${top? top.user : "—"}</div>
+      <div class="s">${top? top.count+" entry tickets created" : "no activity in window"}</div>
+    </div>
+    <div class="stat">
+      <div class="k">Active users</div>
+      <div class="v">${named.length}</div>
+      <div class="s">${named.map(s=>s.user).join(", ")||"—"}
+        ${(events.length-total)>0? " · plus "+ (events.length-total) +" driver self check-ins (no WISE user)":""}</div>
+    </div>
+    <div class="stat">
+      <div class="k">Most downtime &gt; 20 min</div>
+      <div class="v">${mostDown && mostDown.downtimeBig>0 ? mostDown.user : "—"}</div>
+      <div class="s">${mostDown && mostDown.downtimeBig>0
+          ? fmtDur(mostDown.downtimeBig)+" across "+mostDown.bigGaps.length+" gap(s) over 20 min"
+          : "no gap over 20 min"}</div>
+    </div>
+    <div class="stat">
+      <div class="k">Total systematic labor hours</div>
+      <div class="v">0.00 h</div>
+      <div class="s">WISE labor source unavailable for this date — not estimated</div>
     </div>`;
-  $('#intervals').innerHTML = iv;
 
-  let g = `<table><thead><tr><th>Gap &gt;20 min (labor downtime)</th><th>Minutes</th></tr></thead><tbody>`;
-  if(p.gaps.length){
-    p.gaps.forEach(x=> g += `<tr><td>${x.from} → ${x.to}</td><td>${Math.round(x.mins)}</td></tr>`);
-  } else {
-    g += `<tr><td colspan="2" class="muted">No labor gap over 20 minutes.</td></tr>`;
-  }
-  g += `</tbody></table>`;
-  g += `<div class="muted" style="margin:12px 0 5px;font-size:12px">Entry-ticket cadence gaps &gt;20 min (reference only — not labor):</div>`;
-  g += `<table><thead><tr><th>Window</th><th>Minutes</th></tr></thead><tbody>`;
-  if(p.etGaps.length){
-    p.etGaps.forEach(x=> g += `<tr><td>${x.from} → ${x.to}</td><td>${Math.round(x.mins)}</td></tr>`);
-  } else {
-    g += `<tr><td colspan="2" class="muted">None.</td></tr>`;
-  }
-  g += `</tbody></table>`;
-  $('#gaps').innerHTML = g;
-}
-
-function renderDetail(){
-  const f=facility(), p=f.perUser[state.user];
-  $('#detailTitle').textContent = `— ${state.user} (${f.id})`;
-  if(!p){ $('#detail').innerHTML=''; return; }
-  let h = `<thead><tr><th>Start</th><th>End</th><th>Record type</th><th>Id</th><th>Task / action</th>
-           <th>Status</th><th>Reference</th><th>Source</th><th>Counts toward labor</th></tr></thead><tbody>`;
-  p.rows.forEach(r=>{
-    const isET = r.kind==='ENTRY_TICKET';
-    h += `<tr>
-      <td>${r.time}</td><td>${r.end||'—'}</td>
-      <td><span class="pill ${isET?'et':'lb'}">${isET?'Entry Ticket':'WISE Labor'}</span></td>
-      <td>${r.id}</td><td>${r.type}</td><td>${r.status}</td><td>${r.ref||'—'}</td>
-      <td class="muted">${r.source}</td>
-      <td>${isET?'No (excluded)':'Yes'}</td></tr>`;
-  });
-  if(!p.rows.length) h += `<tr><td colspan="9" class="muted">No activity.</td></tr>`;
-  h += `</tbody>`;
-  $('#detail').innerHTML = h;
-}
-
-function renderRollup(){
-  const t=$('#rollup');
-  let h = `<thead><tr><th>Facility</th><th>User</th><th>WISE labor h (de-overlapped, clipped)</th>
-           <th>Entry tickets</th><th>Labor segments</th></tr></thead><tbody>`;
-  const byF = {};
-  DATA.rollup.forEach(r=>{ byF[r.facility]=byF[r.facility]||{label:r.label,tot:0}; byF[r.facility].tot += r.hours; });
-  DATA.facilities.forEach(f=>{
-    const rows = DATA.rollup.filter(r=>r.facility===f.id);
-    rows.forEach((r,i)=>{
-      h += `<tr><td>${i===0? r.label : ''}</td><td>${r.user}</td>
-        <td><b>${r.hours.toFixed(2)}</b></td><td>${r.et}</td><td>${r.tasks}</td></tr>`;
+  /* ---- heat map ---- */
+  const hours=[];
+  for(let h=Math.floor(f.startMin/60); h<Math.ceil(f.endMin/60); h++) hours.push(h);
+  const hm=document.getElementById("heatmap");
+  let head="<thead><tr><th class=\"user\">User</th>";
+  hours.forEach(h=>head+="<th>"+pad(h)+"</th>");
+  head+="<th>Total</th></tr></thead>";
+  let body="<tbody>";
+  stats.forEach(s=>{
+    const perHour=hours.map(()=>0);
+    s.events.forEach(e=>{
+      const h=Math.floor(e.min/60), idx=hours.indexOf(h);
+      if(idx>=0) perHour[idx]++;
     });
-    h += `<tr><td>${f.label}</td><td class="muted">Facility total</td>
-      <td><b>${byF[f.id].tot.toFixed(2)}</b></td>
-      <td>${f.stats.entryTickets}</td><td>${f.stats.laborTasks}</td></tr>`;
+    const label=(s.user===SELF? SELF_LABEL : s.user);
+    body+="<tr><td class=\"user\">"+label+"</td>";
+    perHour.forEach(c=>{
+      const lvl=Math.min(c,5);
+      body+="<td class=\"cell c"+lvl+"\">"+(c?c:"")+"</td>";
+    });
+    body+="<td class=\"cell\"><b>"+s.count+"</b></td></tr>";
   });
-  const grand = Object.values(byF).reduce((a,b)=>a+b.tot,0);
-  h += `<tr><td>All facilities</td><td class="muted">Grand total</td><td><b>${grand.toFixed(2)}</b></td>
-        <td>${DATA.facilities.reduce((a,f)=>a+f.stats.entryTickets,0)}</td>
-        <td>${DATA.facilities.reduce((a,f)=>a+f.stats.laborTasks,0)}</td></tr>`;
-  h += `</tbody>`;
-  t.innerHTML = h;
+  body+="</tbody>";
+  hm.innerHTML=head+body;
+  document.getElementById("hmHint").textContent =
+    f.name+" — entry tickets created per hour, "+f.windowText+". Usernames stay fixed in the far-left column while the hour grid scrolls horizontally. Cell shading = event count.";
+
+  /* ---- selected user panels ---- */
+  const sel=userSel.value;
+  const us=stats.find(s=>s.user===sel);
+
+  if(!us){
+    document.getElementById("timeline").innerHTML="<div class='empty'>No activity for this selection.</div>";
+    document.getElementById("gapTable").innerHTML="";
+    document.getElementById("gapSummary").innerHTML="";
+    document.getElementById("activityTable").innerHTML="";
+    document.getElementById("tlHint").textContent="";
+    document.getElementById("actHint").textContent="";
+    renderLabor();
+    return;
+  }
+
+  document.getElementById("tlHint").textContent =
+    (sel===SELF? SELF_LABEL : sel)+" — "+us.count+" creation event(s), first "+hhmm(us.first)+", last "+hhmm(us.last)+", span "+fmtDur(us.last-us.first)+".";
+
+  const perHour=hours.map(()=>0);
+  us.events.forEach(e=>{ const i=hours.indexOf(Math.floor(e.min/60)); if(i>=0) perHour[i]++; });
+  const maxC=Math.max(1,...perHour);
+  let bars="<div class='bars'>";
+  perHour.forEach(c=>{
+    const hpx=Math.max(c? 8: 2, Math.round(c/maxC*120));
+    bars+="<div class='bar' style='height:"+hpx+"px" title='"+(c||0)+" event(s)"+"'>"+(c?"<span>"+c+"</span>":"")+"</div>";
+  });
+  bars+="</div><div class='xaxis'>";
+  hours.forEach(h=>bars+="<div>"+pad(h)+"</div>");
+  bars+="</div>";
+  document.getElementById("timeline").innerHTML=bars;
+
+  document.getElementById("gapSummary").innerHTML = `
+    <div>User</div><div>${sel===SELF? SELF_LABEL : sel}</div>
+    <div>Creation events</div><div>${us.count}</div>
+    <div>First / last event</div><div>${hhmm(us.first)} → ${hhmm(us.last)}</div>
+    <div>Active span</div><div>${fmtDur(us.last-us.first)}</div>
+    <div>Gaps &gt; 20 min</div><div>${us.bigGaps.length}</div>
+    <div>Downtime in gaps &gt; 20 min</div><div><b>${fmtDur(us.downtimeBig)}</b></div>
+    <div>Largest single gap</div><div>${us.gaps.length? fmtDur(us.maxGap) : "—"}</div>
+    <div>Entry tickets in systematic labor hours</div><div>0.00 h — excluded by rule</div>`;
+
+  let g="<thead><tr><th>#</th><th>Entry ticket</th><th>Created</th><th>Gap from previous</th><th>Flag</th><th>Ref</th><th>Location</th><th>Status</th></tr></thead><tbody>";
+  const byId=new Map(us.gaps.map(x=>[x.to.entryId,x]));
+  us.events.forEach((e,i)=>{
+    const gp=byId.get(e.entryId);
+    const big=gp && gp.gap>20;
+    g+="<tr class='"+(big?"gaprow":"")+"'><td>"+(i+1)+"</td><td>"+e.entryId+"</td><td>"+e.time+"</td><td>"+
+       (gp? gp.gap.toFixed(1)+" min":"—")+"</td><td>"+
+       (big?"<span class='gapbad'>&gt; 20 min</span>":"")+"</td><td>"+e.ref+"</td><td>"+e.loc+"</td><td>"+e.status+"</td></tr>";
+  });
+  g+="</tbody>";
+  document.getElementById("gapTable").innerHTML=g;
+
+  document.getElementById("actHint").textContent =
+    (sel===SELF? SELF_LABEL : sel)+" — "+us.count+" of "+events.length+" creation event(s) at "+f.name+" on 2026-12-29 (newest first).";
+  let a="<thead><tr><th>Created</th><th>Entry ticket</th><th>Creator</th><th>Created source</th><th>Status</th><th>Receipt / Load ref</th><th>Location</th><th>Carrier / Equipment</th></tr></thead><tbody>";
+  us.events.slice().reverse().forEach(e=>{
+    a+="<tr><td>"+e.time+"</td><td>"+e.entryId+"</td><td>"+(e.user===SELF? "— (driver self check-in)" : e.user)+
+       "</td><td>"+e.source+"</td><td>"+e.status+"</td><td>"+e.ref+"</td><td>"+e.loc+"</td><td>"+e.carrier+"</td></tr>";
+  });
+  a+="</tbody>";
+  document.getElementById("activityTable").innerHTML=a;
+
+  renderLabor();
 }
 
-function renderAll(){ renderStats(); renderHeat(); renderTimeline(); renderGaps(); renderDetail(); renderRollup();
-  $('#foot').textContent = `Generated ${DATA.generated} · source: YMS/WISE entry-ticket and in-yard-task search APIs · timezone America/Los_Angeles`; }
+function renderLabor(){
+  const rows=[];
+  ["LT_F22","LT_F14"].forEach(fac=>{
+    const f=FAC[fac];
+    const st=userStats(eventsFor(fac));
+    st.forEach(s=>rows.push({
+      facility:f.label, user:(s.user===SELF? SELF_LABEL : s.user),
+      events:s.count, labor:0
+    }));
+  });
+  let t="<thead><tr><th>Facility</th><th>User</th><th>Systematic WISE labor hours</th><th>Entry Ticket creation events (excluded from labor hours)</th></tr></thead><tbody>";
+  rows.forEach(r=>{
+    t+="<tr><td>"+r.facility+"</td><td>"+r.user+"</td><td><b>0.00 h</b> <span class='pill'>source unavailable</span></td><td>"+r.events+"</td></tr>";
+  });
+  const totEv=rows.reduce((s,r)=>s+r.events,0);
+  t+="<tr><td colspan='2'><b>Total (both facilities)</b></td><td><b>0.00 h</b> <span class='pill'>source unavailable</span></td><td><b>"+totEv+"</b></td></tr>";
+  t+="</tbody>";
+  document.getElementById("laborTable").innerHTML=t;
+}
 
-facSel.addEventListener('change', e=>{ state.fac = e.target.value; renderFacilities(); });
-usrSel.addEventListener('change', e=>{ state.user = e.target.value; renderAll(); });
+facSel.addEventListener("change",()=>{ currentUserOptions(facSel.value); render(); });
+userSel.addEventListener("change", render);
 
-renderFacilities();
+/* init */
+facSel.value="LT_F22";
+currentUserOptions("LT_F22");
+render();
 </script>
 </body>
 </html>
